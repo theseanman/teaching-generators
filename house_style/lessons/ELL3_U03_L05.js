@@ -5,7 +5,7 @@
 // Expanding — regular and irregular verbs in the past; a basic multi-paragraph composition.
 // The draft is read at desks, NOT collected (Sean, Nov 18). It is revised, edited and copied as the good copy in Lesson 6.
 // No class text and no speaking activity today: the time goes to the draft.
-// Parts-of-speech warm-up strand: all four. First taught Wed Dec 2 (C) and Thu Dec 3 (G). Unit test in two classes.
+// Parts-of-speech warm-up strand: all four. First taught Wed Dec 2 (C) and Thu Dec 3 (G). Unit quiz in two classes. (Nov 30: "test" renamed "quiz" — every assessment this term is a quiz.)
 // Build: bash build.sh lessons/ELL3_U03_L05.js v1 v1
 const vocab = [
   ["draft", "a first version of a piece of writing"],
@@ -22,7 +22,7 @@ module.exports = {
    subtitle: "Stay in the past, and write all four paragraphs", month: "December" },
  banner: { obj: "Tell your story in the past tenses, and write a first draft of all four paragraphs.",
    std: "Write  W10 · W9 · W6  —  past tenses · transitions · introduction, body, conclusion", lit: ["COM", "TH"] },
- countdown: "Unit test in two classes",
+ countdown: "Unit quiz in two classes",
  plan: {
   objective: "Students use the simple past and past continuous correctly, fix tense slips, and write a complete first draft of their four-paragraph narrative essay.",
   outcomes: "W10 a variety of tenses · W9 transition words · W6 introduction, body, conclusion",
@@ -32,7 +32,7 @@ module.exports = {
   timing: "80 minutes",
   steps: [
    ["6", "Warm-up — parts of speech", "In the exercise book. “The old man slowly opened the white envelope.” Write one noun, one verb, one adjective and one adverb from the sentence. Answers: nouns man, envelope; verb opened; adjectives old, white; adverb slowly. This closes the four-lesson strand: ask what each one does."],
-   ["2", "Goals", "Read the three goals. The draft is not collected and not marked; you will read them at desks. The good copy next class is marked. Unit test in two classes."],
+   ["2", "Goals", "Read the three goals. The draft is not collected and not marked; you will read them at desks. The good copy next class is marked. Unit quiz in two classes."],
    ["6", "Vocabulary — match the word", "Eight terms against their meanings from a shuffled bank, revealed one at a time, then the summary slide. Simple past and past continuous are the pair to fix today."],
    ["6", "Teaching 1 — the simple past tells the events", "Every event in the story is in the simple past: I walked, I gave. Many common verbs are irregular: go–went, see–saw, give–gave, take–took, find–found, think–thought. The negative is did not plus the base verb: did not know. Check question: what is the past of find?"],
    ["6", "Teaching 2 — the past continuous sets the scene", "Was or were plus -ing shows what was going on when something happened: I was waiting when I saw the envelope. Use it for the background, not for the events. And stay in the past: once the story starts, no present-tense verbs. Check question: in “I was still thinking when my feet started to move,” which action was going on first?"],
@@ -43,7 +43,7 @@ module.exports = {
    ["28", "Part D — your first draft", "They take out the Lesson 4 worksheet. They copy their Part D introduction as paragraph 1, then write paragraphs 2, 3 and 4 from their Part C outline. Indent each paragraph. No stopping for spelling: a wavy line under any word they are unsure of. Walk and read. At 15 minutes, say: you should be starting paragraph 3. At 25: write your point now if you have not."],
    ["2", "Part E — check your work", "Six tick boxes in two columns. Tick only what is true."],
    ["2", "Exit ticket", "Part F: the sentence from their draft with their decision in it, copied exactly."],
-   ["1", "Next class and agendas", "Next class is Revise, Edit, Good Copy: the essay is copied neatly and handed in for marks. Unit test next class after that. They bring this worksheet."]],
+   ["1", "Next class and agendas", "Next class is Revise, Edit, Good Copy: the essay is copied neatly and handed in for marks. Unit quiz next class after that. They bring this worksheet."]],
   diff: "Foundation: Part C sentences 1 to 3 only; in the draft, paragraphs 2 and 3 may be three sentences each, using the transitions listed on the Lesson 4 sheet. Bridge: include one sentence with the past continuous interrupted by the simple past (“I was ______ when ______”) in paragraph 2.",
   assess: "Formative. Read drafts at desks during Part D; nothing is collected but the exit ticket. Look for two things only: a paragraph 3 with a decision in it, and present-tense slips. Mark a slip with a dot in the margin and let the writer find it. The marked piece is the Lesson 6 good copy.",
   homework: "Read your draft aloud once, to yourself or to someone at home. Put a dot beside any sentence that sounds wrong. Bring it next class.",
@@ -96,10 +96,10 @@ module.exports = {
   { type: "walk", part: "E", note: "Six boxes on your sheet. Tick one only when it is true." },
   { type: "exit", label: "Exit ticket", part: "F", note: "Hand me your exit ticket. Your draft stays in your duotang for next class." },
   { type: "nextshape", label: "Next class", head: "Next class: Revise, Edit, Good Copy", items: [
-    ["Unit test next class", "countdown"], ["Revise: does each paragraph do its job?", "worksheet"],
+    ["Unit quiz next class", "countdown"], ["Revise: does each paragraph do its job?", "worksheet"],
     ["Edit: verbs, capitals, periods", "worksheet"], ["Your good copy, for marks", "independent writing"]] },
   { type: "rows", label: "Agendas", tag: "Before you go", head: "Take out your agenda", icon: "icon-calendar.png", rows: [
-    ["Countdown", "Unit test in two classes."],
+    ["Countdown", "Unit quiz in two classes."],
     ["Homework", "Read your draft aloud once. Put a dot beside any sentence that sounds wrong."],
     ["Next class", "Good copy, for marks. C: Fri, Dec 4. G: Mon, Dec 7."]] }],
  worksheet: {

@@ -1,4 +1,6 @@
-// ELL3 U3 "The Point of the Story" — the unit test, as data. ONE source for the printed paper (make_test.js),
+// ELL3 U3 "The Point of the Story" — the UNIT 3 QUIZ, as data (Sean, Nov 30 2026: every assessment this term is a quiz;
+// same questions, now split for the answer-sheet trial: questions packet · Part A answer sheet · Part B writing sheet with
+// Section E's answer lines, the Section F essay and the rubric on the back). Originally the unit test, ONE source for the printed paper (make_test.js),
 // the answer key, and the marking deck (L07). No practice test this unit (Sean, Nov 18 2026).
 // Shape approved by Sean Nov 18 2026: the Unit 2 shape. Part A language, peer-marked in class (Sections A–D, every item
 // with one right answer); Part B reading and writing, marked by Mr. Reid (E on claim / evidence / explanation, F on the
@@ -118,7 +120,9 @@ function markBlocks(which, parts) {
   return out;
 }
 module.exports = { course: "ELL3", levels: ["ELL3"], unitNo: "3", unitTitle: "The Point of the Story",
-  keyHead: "ELL 3 · Unit 3 · Test Answer Key · teacher copy",
+  keyHead: "ELL 3 · Unit 3 · Quiz Answer Key · teacher copy",
+  split: true, paperTitle: "Unit 3 Quiz", paperName: "UnitQuiz",
+  levelLine: "Not Yet Meeting   ·   Minimally Meeting   ·   Meeting   ·   Fully Meeting",
   partALabel: "Language", partBLabel: "Reading and writing",
-  intro: "Pencil only. Work alone. Read each section and look at the example first. The rubric for Section F is on the last page.",
+  intro: "Pencil only. Work alone. Read each section and look at the example first. Part A answers go on your answer sheet; Sections E and F go on your writing sheet. The rubric for Section F is on the back of your writing sheet.",
   bands: BANDS, unit, partB, rubric, POSTER, markBlocks };

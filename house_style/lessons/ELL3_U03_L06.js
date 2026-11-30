@@ -7,8 +7,8 @@
 // Unit 2 routine kept (Sean, Nov 18): one lined side, rubric on the back, second sheets for anyone who writes more.
 // A title is optional and is never marked (Sean, Nov 12).
 // CURRICULUM CHECK (standing order Nov 18 2026): W15 revise and self-edit · W11 subject-verb agreement · W12 · W14 ·
-// and the three lines above. Irony and the story terms are not on the rubric; they are tested in Part A of the unit test.
-// First taught Fri Dec 4 (C) and Mon Dec 7 (G). Unit test next class.
+// and the three lines above. Irony and the story terms are not on the rubric; they are tested in Part A of the unit quiz.
+// First taught Fri Dec 4 (C) and Mon Dec 7 (G). Unit quiz next class. (Nov 30: "test" renamed "quiz".)
 // Build: bash build.sh lessons/ELL3_U03_L06.js v1 v1  then  node make_goodcopy.js lessons/ELL3_U03_L06.js out/ELL3_U03_L06 v1
 const T = require("./ELL3_U03_texts.js");
 const LV = ["Not Yet Meeting", "Minimally Meeting", "Meeting", "Fully Meeting"];
@@ -27,7 +27,7 @@ module.exports = {
    subtitle: "Check each paragraph’s job, fix the sentences, hand it in", month: "December" },
  banner: { obj: "Revise and edit your Lesson 5 draft, then write your good copy and hand it in.",
    std: "Write  W15 · W6 · W9 · W10 · W12 · W14  —  self-edit · shape · transitions · tenses · sentences", lit: ["COM", "TH", "PS"] },
- countdown: "Unit test next class",
+ countdown: "Unit quiz next class",
  plan: {
   objective: "Students revise and edit their Lesson 5 Part D draft, then write the good copy of their narrative essay in class and hand it in before the bell for marks.",
   outcomes: "W15 revise and self-edit · W6 · W9 · W10 · W12/W14",
@@ -37,7 +37,7 @@ module.exports = {
   timing: "80 minutes",
   steps: [
    ["4", "Warm-up", "In the exercise book: open your Lesson 5 draft. Find one sentence you put a dot beside for homework. What is wrong with it? No dots? Read paragraph 3 and choose the weakest sentence. Take two answers."],
-   ["1", "Goals", "Read the three goals. The good copy goes in today, before the bell. Unit test next class."],
+   ["1", "Goals", "Read the three goals. The good copy goes in today, before the bell. Unit quiz next class."],
    ["5", "Vocabulary — match the word", "Eight words against their meanings from a shuffled bank, revealed one at a time, then the summary slide. Run-on, fragment and agreement are the three they will hunt for in the edit."],
    ["4", "Teaching 1 — revise first, then edit", "Revising is about the big things: does each paragraph do its job, is the decision in paragraph 3, is the point in paragraph 4 and is it about me? Editing is about the small things: verbs, capitals, periods. Revise first. Check question: is moving your decision into its own paragraph revising or editing?"],
    ["4", "Teaching 2 — how your good copy is marked", "The four lines from the back of the Good Copy sheet, in student words: shape and point; events in order; past tenses; sentence control. Point at the tick boxes on the front of the Good Copy sheet — they are the same four."],
@@ -49,10 +49,10 @@ module.exports = {
    ["2", "Part E — check your work", "Six tick boxes in two columns. Tick only what is true before starting the good copy."],
    ["30", "The good copy", "The Envelope is on the slides as the model. Then the Good Copy sheet: the whole essay again, neatly, in pen, with every change from Parts C and D. Four paragraphs, each indented. A title is optional. Second sheets are at the front; staple one behind. ★ Collect at the bell: no good copy goes home. Announce the time at fifteen minutes and at five."],
    ["3", "Exit ticket and hand in", "Part F: one thing they changed between the draft and the good copy, and why. Hand in the Good Copy sheet on top of this worksheet and the Lesson 5 draft."],
-   ["1", "Next class and agendas", "Next class is the unit test. Show what to study: the story terms, the two kinds of irony, the past tenses, and how to shape a short narrative essay."]],
+   ["1", "Next class and agendas", "Next class is the unit quiz. Show what to study: the story terms, the two kinds of irony, the past tenses, and how to shape a short narrative essay."]],
   diff: "Foundation: Part C questions 1, 2 and 4; Part D question 1 only; the good copy may be the draft copied with only the Part C changes made. Bridge: add one sentence of what somebody said, in quotation marks, to paragraph 2 or 3 of the good copy.",
   assess: "★ SUMMATIVE: collect every Good Copy sheet (second sheet stapled behind, worksheet and Lesson 5 draft underneath). Mark the good copy ON ITS OWN with the rubric on the back: W6 · W9 · W10 · W12/W14, one level per line. The draft does not count; it shows what changed.",
-  homework: "None. The good copy is finished and handed in today. Study for the unit test.",
+  homework: "None. The good copy is finished and handed in today. Study for the unit quiz.",
   watch: "Good copies that are the draft copied word for word, slips and all — send them back to Part D. A point that turned into advice while copying. One long block with no indents. Anyone still writing at the bell: collect it anyway." },
  shape: [["The sentence with the dot", "warm-up, in your exercise book"], ["Today’s goals", "reading together"],
    ["Match the word", "vocabulary game"], ["Revise first, then edit", "instruction"],
@@ -115,11 +115,11 @@ module.exports = {
     ["On top", "Your good copy (second sheet stapled behind)."],
     ["Next", "This worksheet."],
     ["Last", "Your Lesson 5 worksheet with the draft."]] },
-  { type: "nextshape", label: "Next class", head: "Next class: Unit 3 Test", noCountdown: true, items: [
-    ["Unit test next class", "countdown"], ["Write the Unit 3 test", "test"],
+  { type: "nextshape", label: "Next class", head: "Next class: Unit 3 Quiz", noCountdown: true, items: [
+    ["Unit quiz next class", "countdown"], ["Write the Unit 3 quiz", "quiz"],
     ["Mark Part A with a partner", "peer marking"], ["Looking back at the unit", "exercise book"]] },
   { type: "rows", label: "Agendas", tag: "Before you go", head: "Take out your agenda", icon: "icon-calendar.png", rows: [
-    ["Countdown", "Unit test next class. C: Tue, Dec 8. G: Wed, Dec 9."],
+    ["Countdown", "Unit quiz next class. C: Tue, Dec 8. G: Wed, Dec 9."],
     ["Study", "Story words · verbal and situational irony · past tenses · introduction, body, conclusion."],
     ["Bring", "A pencil, an eraser and a coloured pen."]] }],
  texts: { essay: { title: T.ENVELOPE.title, lines: T.ENVELOPE.paras, unit: "paragraph" } },

@@ -163,14 +163,14 @@ function questionsPacket(T, pb, title) {
     s.groups.forEach(g => {
       if (s.para) { body.push(P([R(g.instr.replace("ON the paragraph", "ON the paragraph printed on the back of your answer sheet"), { italics: true, color: GREY, size: 24 })], { spacing: { after: 80 } }));
         if (s.paraNote) body.push(P([R(s.paraNote, { size: 23 })], { spacing: { after: 100 } })); return; }
-      if (g.instr) body.push(P([R(g.instr + " Write your answers on your answer sheet.", { italics: true, color: GREY, size: 24 })], { spacing: { after: 100 }, keepNext: true }));
+      if (g.instr) body.push(P([R(g.instr + (s.partB ? " Write your answers on your writing sheet." : " Write your answers on your answer sheet."), { italics: true, color: GREY, size: 24 })], { spacing: { after: 100 }, keepNext: true }));
       if (g.bank) body.push(box([P([R("Word box:  ", { bold: true, color: NAVY, size: 24 }), R(g.bank.join("   ·   "), { size: 26 })])], PALE), P([], { spacing: { after: 60 }, keepNext: true }));
       if (g.ex) { const tag = R("(example)  ", { italics: true, color: "0F7B6C", bold: true, size: 22 });
         body.push(P([R("Ex.\t", { bold: true }), tag, ...(g.kind === "blank" ? blankRuns(g.ex.q, g.ex.a) : [R(g.ex.q)])], { indent: { left: IND, hanging: IND }, tabStops: [{ type: TabStopType.LEFT, position: IND }], spacing: { before: 120, after: 0 }, keepNext: true }));
         if (g.kind !== "blank") body.push(P([R(g.ex.a, { italics: true, color: BLUE })], { indent: { left: IND }, spacing: { before: 60, after: 0 } })); }
       g.items.forEach(it => { n++; const mk = (it.m || 1) > 1 ? [R(`   (${it.m} marks)`, { color: GREY, size: 22 })] : [];
         body.push(P([R(`${n}.\t`, { bold: true }), ...(g.kind === "blank" ? blankRuns(it.q, null) : [R(it.q)]), ...mk], { indent: { left: IND, hanging: IND }, tabStops: [{ type: TabStopType.LEFT, position: IND }], spacing: { before: 180, after: 0 } })); }); }); });
-  body.push(P([R("Part B — Writing", { bold: true, color: NAVY, size: 34 }), R(`\t${pb.out} marks`, { bold: true, color: NAVY, size: 24 })],
+  body.push(P([R(pb.sec ? `Section ${pb.sec} — ${pb.title || "Writing"}` : "Part B — Writing", { bold: true, color: pb.sec ? BLUE : NAVY, size: pb.sec ? 30 : 34 }), R(`\t${pb.out} marks`, { bold: true, color: NAVY, size: 24 })],
       { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 360, after: 80 }, keepNext: true }),
     P([R(pb.task, { bold: true, color: BLUE, size: 30 })], { spacing: { after: 80 }, keepNext: true }),
     P([R(pb.instr + " Write it on your writing sheet.", { italics: true, color: GREY, size: 24 })], { spacing: { after: 100 }, keepNext: true }),
@@ -183,7 +183,7 @@ function answerSheet(T, title) {
   const body = [...header(T.lvl, `${title} — Part A Answer Sheet`, T.partA),
     P([R("Marker: tick ✓ or cross ✗ each answer and write the marks in the right-hand column.", { italics: true, color: GREY, size: 21 })], { spacing: { after: 60 } })];
   const lineTabs = (m) => [{ type: TabStopType.RIGHT, position: W - 1500, leader: LeaderType.UNDERSCORE }, { type: TabStopType.RIGHT, position: W }];
-  T.sections.forEach(s => {
+  T.sections.filter(s => !s.partB).forEach(s => {
     body.push(P([R(`Section ${s.sec} — ${s.title}`, { bold: true, color: BLUE, size: 28 }), R(`\t____ / ${s.outOf}`, { bold: true, color: NAVY, size: 24 })],
       { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 220, after: 20 }, keepNext: true }));
     let n = 0;
@@ -200,11 +200,22 @@ function answerSheet(T, title) {
   return body;
 }
 function writingSheet(T, pb, title) {
-  const body = [...header(T.lvl, `${title} — Part B Writing Sheet`, pb.out).filter((_, i) => i !== 3),
+  const pbSecs = T.sections.filter(s => s.partB);
+  const body = [...header(T.lvl, `${title} — Part B Writing Sheet`, pbSecs.length ? T.partB : pb.out).filter((_, i) => i !== 3)];
+  // Part B sections with their own questions (ELL 3 Unit 3 Section E, Nov 30 2026): answer lines here, marked by Mr. Reid.
+  pbSecs.forEach(s => { let n = 0;
+    body.push(P([R(`Section ${s.sec} — ${s.title}`, { bold: true, color: BLUE, size: 28 }), R(`\t____ / ${s.outOf}`, { bold: true, color: NAVY, size: 24 })],
+      { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 160, after: 20 }, keepNext: true }));
+    s.groups.forEach(g => g.items.forEach(it => { n++;
+      body.push(P([R(`${n}.`, { bold: true }), R(`\t____ / ${it.m || 1}`, { bold: true, color: NAVY, size: 22 })], { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 200, after: 0 }, keepNext: true }));
+      for (let i = 0; i < (g.lines || 2); i++) body.push(rule(i === 0, i < (g.lines || 2) - 1, 0)); })); });
+  if (pbSecs.length) body.push(P([R(pb.sec ? `Section ${pb.sec} — ${pb.title || "Writing"}` : "Writing", { bold: true, color: BLUE, size: 28 }), R(`\t____ / ${pb.out}`, { bold: true, color: NAVY, size: 24 })],
+    { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 240, after: 20 }, keepNext: true }));
+  body.push(
     P([R(pb.task, { bold: true, color: BLUE, size: 28 })], { spacing: { after: 60 } }),
-    P([R(pb.instr, { italics: true, color: GREY, size: 22 })], { spacing: { after: 40 } })];
+    P([R(pb.instr, { italics: true, color: GREY, size: 22 })], { spacing: { after: 40 } }));
   for (let i = 0; i < pb.lines; i++) body.push(rule(i === 0, false, 0));
-  body.push(P([R("Mr. Reid only:  Part B", { bold: true, color: NAVY, size: 22 }), R(`\t____ / ${pb.out}`, { bold: true, color: NAVY, size: 24 })], { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 160 } }));
+  body.push(P([R("Mr. Reid only:  Part B", { bold: true, color: NAVY, size: 22 }), R(`\t____ / ${pbSecs.length ? T.partB : pb.out}`, { bold: true, color: NAVY, size: 24 })], { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 160 } }));
   { const rb = D.rubric || (pb.crit && D.RUB ? rubricFrom(pb) : null); if (rb) body.push(...rubricPage(rb, pb)); }
   return body;
 }
