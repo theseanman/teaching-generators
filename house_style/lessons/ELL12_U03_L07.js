@@ -11,6 +11,9 @@
 //   ELL 2: W3 beginning, middle, end · W4 transitions · W5 past tenses · W7 capitals and punctuation
 // Evidence today (Sean, Nov 30 "sure"): ELL 1 W12 = the "I need help with" line in Part B; ELL 2 W9 = the Part B revision.
 // Countdown: "Unit quiz next class".
+// v2 Nov 30: the four -ed spelling rules were NOT taught in Lesson 2 (Sean). They are taught here in the lesson body,
+// after was/were, with an ELL 2 Part B "Spell the past", so the quiz's ELL 2 spelling section (W8) is fair. ELL 1's quiz
+// keeps to plain -ed, e + d and irregular verbs. ELL 2 warm-up Part B moved to irregular verbs (the rules come later).
 const L6 = require("./ELL12_U03_L06.js");
 const RUB1 = L6.sheets[0].rubric, RUB2 = L6.sheets[1].rubric;
 const vocab = [
@@ -24,22 +27,23 @@ module.exports = {
  countdown: "Unit quiz next class",
  meta: { unit: 3, unitTitle: "A Celebration I Remember", lesson: 7, title: "Revising, Editing and the Good Copy", subtitle: "Make it better, then make it final", month: "December" },
  banner: { obj: "Revise and edit your Lesson 6 draft, then write and hand in your good copy.",
-   std: "ELL 1: W8 past tense · W12 ask for help  •  ELL 2: W6 was / were · W9 revise and edit  •  Good copy: the rubric on the back", lit: ["COM", "TH", "PS"] },
+   std: "ELL 1: W8 past tense · W12 ask for help  •  ELL 2: W6 was / were · W8 spelling rules · W9 revise and edit", lit: ["COM", "TH", "PS"] },
  plan: {
-  objective: "Students learn was / were, make one revision to their Lesson 6 draft, check it against the rubric, then write the good copy and hand it in before the bell.",
-  outcomes: "ELL 1: W8 · W12. ELL 2: W6 · W9. Good copy: the rubric.",
+  objective: "Students learn was / were and the -ed spelling rules, make one revision to their Lesson 6 draft, check it against the rubric, then write the good copy and hand it in before the bell.",
+  outcomes: "ELL 1: W8 · W12. ELL 2: W6 · W8 · W9. Good copy: the rubric.",
   schwerpunkt: "the good copy is written AND handed in before the bell, with the Lesson 6 draft stapled behind it.",
   schwerStep: 8,
   materials: "Deck · the Lesson 6 drafts (in duotangs) · ELL 1 and ELL 2 Lesson 7 worksheets · ELL 1 and ELL 2 Good Copy sheets (rubric printed on the back) · pens · stapler · your Lesson 6 call-up list",
   timing: "80 minutes",
   steps: [
-   ["10", "Warm-up Parts A and B", "In exercise books, five items per level per Part, side by side. Part A · Vocabulary: editing words. Part B · Grammar: past-verb spelling (ELL 1 went, ate, gave; ELL 2 stopped, cried, planned). Reveal one at a time, alternating levels."],
-   ["5", "Say It Better", "Warm-up game (skip it if time is short). A flat sentence goes up. Partner A reads it; Partner B says it again so it SHOWS the feeling. Swap each round. English only."],
+   ["8", "Warm-up Parts A and B", "In exercise books, five items per level per Part, side by side. Part A · Vocabulary: editing words. Part B · Grammar: irregular past verbs (ELL 1 went, ate, gave; ELL 2 brought, caught, felt). Reveal one at a time, alternating levels."],
+   ["4", "Say It Better", "Warm-up game (skip it if time is short). A flat sentence goes up. Partner A reads it; Partner B says it again so it SHOWS the feeling. Swap each round. English only."],
    ["1", "Title and goals", "Read the three goals: learn was and were, make your draft better, write and hand in your good copy."],
-   ["3", "Draft check catch-up", "Anyone not called up in Lesson 6 brings the draft and plan to your desk now. The rest open their Lesson 6 draft."],
+   ["2", "Draft check catch-up", "Anyone not called up in Lesson 6 brings the draft and plan to your desk now. The rest open their Lesson 6 draft."],
    ["6", "Was or were?", "Teaching, BOTH levels, never skipped. I / he / she / it / one name / everyone → was. We / you / they / two names → were. Then the past continuous: We were singing when the lights went out. ELL 2 Part A practises it."],
-   ["6", "Revise: one change", "Teaching. ELL 1: add a time word or join two sentences with and, but or so. ELL 2: turn ONE told feeling into a shown one. Write the change in the space above your draft line."],
-   ["17", "Worksheet Parts A, B and C", "Part A: ELL 1 fix the past verbs; ELL 2 was or were. Part B: your revision (ELL 1 ends with I need help with — answer those as you circulate). Part C: tick the rubric lines on your draft."],
+   ["4", "-ed: four spelling rules", "Teaching, BOTH levels, never skipped. Most verbs + ed (watched); ends in e + d (danced); one vowel + one consonant, double it (stop → stopped); consonant + y → ied (cry → cried). ELL 2 Part B practises it."],
+   ["5", "Revise: one change", "Teaching. ELL 1: add a time word or join two sentences with and, but or so. ELL 2: turn ONE told feeling into a shown one. Write the change in the space above your draft line."],
+   ["18", "Worksheet Parts", "ELL 1: Part A fix the past verbs; Part B your revision, ending with I need help with (answer those as you circulate); Part C the rubric ticks. ELL 2: Part A was or were; Part B spell the past; Part C your revision; Part D the rubric ticks."],
    ["28", "Write your good copy", "Good Copy sheet. Every change is in; indent the first line; the tick boxes at the foot are the rubric on the back in student words. ★ Collect at the bell — no good copy goes home."],
    ["3", "Exit ticket and hand in", "Exit ticket: one change from draft to good copy. Staple the Lesson 6 draft BEHIND the Good Copy sheet and hand both in."],
    ["1", "Next class and agendas", "Next class is the Unit 3 quiz."] ],
@@ -47,7 +51,7 @@ module.exports = {
   assess: "★ SUMMATIVE (Term 2): collect every Good Copy sheet with the draft stapled behind it. Mark the good copy ON ITS OWN with the rubric on the back. The draft is not marked. Evidence: ELL 1 W12 = the I need help with line; ELL 2 W9 = the Part B revision.",
   homework: "None. The good copy is handed in today. Study for the Unit 3 quiz.",
   watch: "ELL 2 writing we was / they was. Students copying the draft with no change made. The good copy written as a list. ELL 1 leaving I need help with blank — prompt one real question. Anyone still writing at the bell: collect it anyway." },
- shape: [["Warm-up: words and grammar", "quick practice"], ["Say It Better", "warm-up game"], ["Was or were?", "mini-lesson"],
+ shape: [["Warm-up: words and grammar", "quick practice"], ["Say It Better", "warm-up game"], ["Was or were?", "mini-lesson"], ["-ed: four spelling rules", "mini-lesson"],
    ["Revise: one change", "mini-lesson"], ["Worksheet Parts", "worksheet"], ["Write your good copy", "independent writing"],
    ["Exit ticket and hand in", "hand-in"]],
  sequence: [
@@ -61,8 +65,8 @@ module.exports = {
   { type: "drill", part: "B", kind: "Grammar", lvls: [
     { lvl: "ELL 1", bankLabel: "Past verbs", bank: "gave · went · saw · ate · made",
       items: [["go → ____", "went"], ["eat → ____", "ate"], ["give → ____", "gave"], ["see → ____", "saw"], ["make → ____", "made"]] },
-    { lvl: "ELL 2", bankLabel: "Spell the past", bank: "cried · planned · stopped · hurried · clapped",
-      items: [["stop → ____", "stopped"], ["cry → ____", "cried"], ["plan → ____", "planned"], ["clap → ____", "clapped"], ["hurry → ____", "hurried"]] } ] },
+    { lvl: "ELL 2", bankLabel: "Irregular past", bank: "felt · brought · threw · caught · began",
+      items: [["bring → ____", "brought"], ["catch → ____", "caught"], ["feel → ____", "felt"], ["begin → ____", "began"], ["throw → ____", "threw"]] } ] },
   { type: "rows", label: "Say It Better", tag: "Warm-up game", head: "Say It Better: how to play", englishOnly: true, rows: [
     ["1", "A flat sentence goes on the screen."], ["2", "Partner A reads it."],
     ["3", "Partner B says it again so it SHOWS the feeling."], ["4", "Swap each round."]] },
@@ -73,29 +77,33 @@ module.exports = {
     ["3", "My brother slammed the door."], ["4", "My grandma smiled and took a photo."], ["5", "We fell asleep in the car."]] },
   { type: "title", label: "Today's lesson" },
   { type: "goals", label: "Today's goals", items: [
-    "Learn when to use was and when to use were.", "Make your Lesson 6 draft better.", "Write and hand in your good copy."] },
+    "Learn was / were and the -ed spelling rules.", "Make your Lesson 6 draft better.", "Write and hand in your good copy."] },
   { type: "rows", label: "Draft check catch-up", tag: "Before we start", head: "Open your Lesson 6 draft", rows: [
     ["Everyone", "Open your duotang: your Lesson 6 draft and your Lesson 5 plan."],
     ["Not called up?", "Bring your draft and plan to Mr. Reid's desk now."]] },
-  { type: "rows", label: "Was or were?", tag: "Teaching 1 of 2", head: "Was or were?", rows: [
+  { type: "rows", label: "Was or were?", tag: "Teaching 1 of 3", head: "Was or were?", rows: [
     ["was", "I · he · she · it · one name · everyone"], ["were", "we · you · they · two names"],
     ["Example", "My aunt was tired. My cousins were excited."],
     ["Was / were + ing", "We were singing when the lights went out."]] },
-  { type: "rows", label: "Was or were? Watch out", tag: "Teaching 1 of 2", head: "Was or were? Watch out", rows: [
+  { type: "rows", label: "Was or were? Watch out", tag: "Teaching 1 of 3", head: "Was or were? Watch out", rows: [
     ["Not", "We was happy.  →  We were happy."], ["Not", "My cousins was there.  →  My cousins were there."],
     ["Not", "Everyone were dancing.  →  Everyone was dancing."]] },
-  { type: "rows", label: "Revise: one change", tag: "Teaching 2 of 2", head: "Revise: make one change", rows: [
+  { type: "rows", label: "-ed: four spelling rules", tag: "Teaching 2 of 3", head: "-ed: four spelling rules", rows: [
+    ["Most verbs: + ed", "watch → watched · open → opened"], ["Ends in e: + d", "dance → danced · smile → smiled"],
+    ["Short: double it", "stop → stopped · plan → planned"], ["Consonant + y: ied", "cry → cried · carry → carried"]] },
+  { type: "rows", label: "Revise: one change", tag: "Teaching 3 of 3", head: "Revise: make one change", rows: [
     ["ELL 1", "We ate dinner. We danced.  →  We ate dinner, and then we danced."],
     ["ELL 2", "I was nervous.  →  My hands shook when I picked up the cake."],
     ["Where", "Write your change in the space above the line on your draft."]] },
   { type: "handout", label: "Hand out the worksheet", note: "ELL 1 and ELL 2 worksheets. Name and date first. Your Lesson 6 draft goes beside it.",
-    items: [["A", "ELL 1 fix the past verbs · ELL 2 was or were"], ["B", "my revision"], ["C", "check my draft"], ["D", "exit ticket", true]],
-    foot: "The Good Copy sheet comes after Part C." },
+    items: [["A", "ELL 1 fix the past verbs · ELL 2 was or were"], ["B", "ELL 1 my revision · ELL 2 spell the past"], ["C", "ELL 1 check · ELL 2 my revision"], ["D", "ELL 1 exit ticket · ELL 2 check"], ["E", "ELL 2 exit ticket", true]],
+    foot: "The Good Copy sheet comes after the check." },
   { type: "walk", part: "1A-A", withExample: true }, { type: "reveals", part: "1A-A" },
   { type: "walk", part: "2A-A", withExample: true }, { type: "reveals", part: "2A-A" },
+  { type: "walk", part: "2A-B", withExample: true }, { type: "reveals", part: "2A-B" },
   { type: "walk", part: "1A-B", withExample: true }, { type: "reveals", part: "1A-B", good: true },
-  { type: "walk", part: "2A-B", withExample: true }, { type: "reveals", part: "2A-B", good: true },
-  { type: "walk", part: "1A-C" }, { type: "walk", part: "2A-C" },
+  { type: "walk", part: "2A-C", withExample: true }, { type: "reveals", part: "2A-C", good: true },
+  { type: "walk", part: "1A-C" }, { type: "walk", part: "2A-D" },
   { type: "rows", label: "Write your good copy", tag: "Independent writing", head: "Write your good copy", rows: [
     ["Use", "Your Lesson 6 draft, your change, your ticks."], ["Write", "Indent the first line. One paragraph, neatly, in pen."],
     ["Read", "Read it once more before you hand it in."], ["At the bell", "Hand it in, finished or not."]] },
@@ -107,7 +115,7 @@ module.exports = {
     ["W5", "Past tense, and was/were ___ing when … once."], ["W7", "Capitals, end marks and dialogue punctuated."]] },
   { type: "pages", label: "The whole sheet again" },
   { type: "exit", part: "1A-D" }, { type: "reveals", part: "1A-D", good: true },
-  { type: "exit", part: "2A-D" }, { type: "reveals", part: "2A-D", good: true },
+  { type: "exit", part: "2A-E" }, { type: "reveals", part: "2A-E", good: true },
   { type: "rows", label: "Hand it in", tag: "Hand-in", head: "Hand in your good copy", rows: [
     ["On top", "Your Good Copy sheet, with your name."], ["Staple behind it", "Your Lesson 6 draft."],
     ["Now", "Everything goes in the tray before you leave."]] },
@@ -122,8 +130,8 @@ module.exports = {
     outcomes: "ELL 1  W8 Show awareness of tense  •  W12 Ask for help with editing", vocab,
     remember: "Past verbs: went, ate, saw, gave, made. Was: I, he, she, it. Were: we, you, they." },
   { lvl: "ELL 2", suffix: "2A", label: "ELL 2", objective: "Use was and were correctly, revise your draft, then write your good copy.",
-    outcomes: "ELL 2  W6 Show subject/verb agreement  •  W9 Revise and edit", vocab,
-    remember: "Was: I, he, she, it, one name, everyone. Were: we, you, they, two names. We were singing when …" } ],
+    outcomes: "ELL 2  W6 Show subject/verb agreement  •  W8 Apply spelling rules  •  W9 Revise and edit", vocab,
+    remember: "Was: I, he, she, it, one name, everyone. Were: we, you, they, two names. -ed: stop → stopped, cry → cried, dance → danced." } ],
  worksheet: { parts: [
   // ---------------- ELL 1 ----------------
   { key: "1A-A", lvl: "ELL 1", id: "A", title: "Fix the past verbs", kind: "lines", lines: 2,
@@ -162,19 +170,25 @@ module.exports = {
       { text: "My sister and I", ans: "were", tail: " carrying the cake when it fell." },
       { text: "I", ans: "was", tail: " holding the camera when the music stopped." }],
     how: "Was: I, he, she, it, one name, everyone. Were: we, you, they, and two names joined with and." },
-  { key: "2A-B", lvl: "ELL 2", id: "B", title: "My revision", kind: "lines", lines: 2,
+  { key: "2A-B", lvl: "ELL 2", id: "B", title: "Spell the past", kind: "cloze",
+    instr: "Write the past form on the line. Watch the spelling.",
+    example: { text: "plan  →", ans: "planned", tail: "" },
+    items: [{ text: "cry  →", ans: "cried", tail: "" }, { text: "smile  →", ans: "smiled", tail: "" }, { text: "stop  →", ans: "stopped", tail: "" },
+      { text: "hurry  →", ans: "hurried", tail: "" }, { text: "clap  →", ans: "clapped", tail: "" }, { text: "open  →", ans: "opened", tail: "" }],
+    how: "Most verbs add -ed. Ends in e: add d. A short verb with one vowel and one consonant: double the last letter. Consonant + y: change y to ied." },
+  { key: "2A-C", lvl: "ELL 2", id: "C", title: "My revision", kind: "lines", lines: 2,
     instr: "Find ONE told feeling in your Lesson 6 draft. Write it, then show it instead, then say why your change is better.",
     example: { text: "I was nervous.  →", ans: "My hands shook when I picked up the cake." },
     items: [{ text: "The told feeling from my draft  →", ans: "I was very surprised." },
       { text: "The same moment, shown  →", ans: "I dropped my phone and stared at the stage." },
       { text: "Why my change is better  →", ans: "The reader sees what I did, so they feel the surprise too." }],
     how: "A told feeling names it (happy, nervous). A shown feeling is what your body did. Write the new version above the line on your draft too." },
-  { key: "2A-C", lvl: "ELL 2", id: "C", title: "Check my draft", kind: "check",
+  { key: "2A-D", lvl: "ELL 2", id: "D", title: "Check my draft", kind: "check",
     instr: "Look at your Lesson 6 draft. Fix it, then tick each box when it is true.",
     checks: ["W3  A hook inside ONE moment, and an ending that shows why it mattered.", "W3  A feeling shown with no feeling word.", "W4  A transition and comma start each event.",
       "W5  Past tense, and was/were ___ing when … once.", "W6  Was and were are right.", "W7  My dialogue: quotation marks, comma inside, said."],
     how: "These are the lines of the rubric on the back of your Good Copy sheet. When every box is ticked, start your good copy." },
-  { key: "2A-D", lvl: "ELL 2", id: "D", title: "Exit ticket", kind: "exit", lines: 2,
+  { key: "2A-E", lvl: "ELL 2", id: "E", title: "Exit ticket", kind: "exit", lines: 2,
     instr: "Write one sentence. Then hand in your good copy with your draft stapled behind it.",
     items: [{ text: "The best change I made today, and why …", reveal: "I showed my surprise instead of naming it, so the moment feels real." }],
     how: "Name one change and say why it helped." } ] },
