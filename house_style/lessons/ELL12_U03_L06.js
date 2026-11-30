@@ -9,8 +9,55 @@
 // The draft is NOT collected — it stays in the duotang for Lesson 7 (revise, edit, good copy). Not evaluated: no rubric.
 // The grandfather model from L5 is referenced again, so it is shown in full at both levels and side by side.
 // Countdown: "Unit test in two classes" (L6 · L7, then the test).
-// Outcomes: ELL 1 W4 · W3; ELL 2 W3 · W4.
+// Outcomes: ELL 1 W4 · W2; ELL 2 W3 · W4 · W2.
+// v2 Nov 30: Sean — "they should know the rubric that their good copy will be assessed on". The Unit 3 good-copy rubric
+// (approved Nov 30, Term 2) prints on the back of each sheet; the Check Part becomes its lines in student words; the
+// same rubric goes on the Lesson 7 Good Copy sheet. ELL 1: W4 · W3 · W2 · W8. ELL 2: W3 · W4 · W5 · W7.
+// The rest of the Term 2 outcomes are carried by the unit test's Part A. More draft lines (Sean: "fill more draft lines in").
 const L5 = require("./ELL12_U03_L05.js");
+const LV = ["Not Yet Meeting", "Minimally Meeting", "Meeting", "Fully Meeting"];
+const RUB1 = { title: "How your good copy is marked — ELL 1", intro: "Your good copy is marked on its own, in Lesson 7. Mr. Reid circles one level on each line.", levels: LV, criteria: [
+  { code: "W4", name: "Your story in order", d: [
+    "Your sentences are a list, or the beginning or the ending is missing.",
+    "You have a beginning and some events, but a part is missing or out of order.",
+    "A beginning, four events with time words, and an ending, in order, as one paragraph.",
+    "Every part in order in one indented paragraph, with a different time word for each event and an ending that finishes the story."] },
+  { code: "W3", name: "A feeling with because", d: [
+    "No sentence uses because, or nothing full comes after because.",
+    "You use because, but the part after it is missing who or a verb.",
+    "I was ___ because ___, with who and a verb after because.",
+    "A correct because-sentence that gives a clear, true reason, plus an action that shows a feeling."] },
+  { code: "W2", name: "Joined sentences: and, but, so", d: [
+    "No sentences are joined.",
+    "One sentence is joined, but the comma is missing or the joining word does not fit.",
+    "At least one sentence is joined correctly with and, but or so, with a comma.",
+    "Two or more sentences are joined correctly, using different joining words."] },
+  { code: "W8", name: "Past tense", d: [
+    "Most verbs are not in the past.",
+    "Some verbs are in the past and spelled correctly.",
+    "Most verbs are in the past and spelled correctly, including went, ate and saw.",
+    "Every verb is in the past and spelled correctly, including the irregular verbs."] } ] };
+const RUB2 = { title: "How your good copy is marked — ELL 2", intro: "Your good copy is marked on its own, in Lesson 7. Mr. Reid circles one level on each line.", levels: LV, criteria: [
+  { code: "W3", name: "Beginning, middle and end", d: [
+    "There is no clear hook or no ending, or the story covers a whole day.",
+    "You have a hook and events, but the ending only says what happened next.",
+    "A hook inside the moment, events in order, and an ending that shows why the moment mattered.",
+    "Every part is there in one moment, and a feeling is shown with no feeling word."] },
+  { code: "W4", name: "Transition words", d: [
+    "No transitions are used.",
+    "One or two transitions, and some are used wrongly.",
+    "A transition starts each event, with a comma after it.",
+    "Varied transitions used correctly — Suddenly, For a second, By the time — with commas."] },
+  { code: "W5", name: "Past tenses", d: [
+    "Most verbs are not in the past.",
+    "Some verbs are in the past; past continuous is missing or wrong.",
+    "Simple past is correct, and past continuous is used correctly at least once: We were singing when …",
+    "Every verb is correct, and simple past and past continuous are mixed to show what was happening and what interrupted it."] },
+  { code: "W7", name: "Capitals and punctuation", d: [
+    "Many errors make the story hard to read.",
+    "Several errors, or the dialogue has no quotation marks.",
+    "A few errors that do not confuse the reader; the dialogue has quotation marks.",
+    "Almost no errors, and the dialogue is punctuated correctly: the comma inside, then said."] } ] };
 const vocab = [
   ["draft", "your first full try at a piece of writing"], ["paragraph", "sentences about one idea, one after another"],
   ["indent", "start the first line a little to the right"], ["event", "one thing that happens in a story"],
@@ -22,10 +69,10 @@ module.exports = {
  countdown: "Unit test in two classes",
  meta: { unit: 3, unitTitle: "A Celebration I Remember", lesson: 6, title: "Drafting", subtitle: "From plan to story", month: "November" },
  banner: { obj: "Turn your Lesson 5 plan into a draft of your celebration story.",
-   std: "ELL 1: W4 a basic paragraph · W3 sentences with because  •  ELL 2: W3 beginning, middle and end · W4 transition words", lit: ["COM", "TH", "PS"] },
+   std: "ELL 1: W4 a basic paragraph · W2 and, but, so  •  ELL 2: W3 beginning, middle and end · W4 transition words · W2 connecting ideas", lit: ["COM", "TH", "PS"] },
  plan: {
   objective: "Students turn their finished Lesson 5 plan into a draft. ELL 1: the eight sentences as one paragraph, two joined with and, but or so. ELL 2: the moment as one paragraph, long and short sentences mixed.",
-  outcomes: "ELL 1: W4 · W3. ELL 2: W3 · W4.",
+  outcomes: "ELL 1: W4 · W2. ELL 2: W3 · W4 · W2. Rubric on the back.",
   schwerpunkt: "EVERY part of the Lesson 5 plan arrives in the draft, written as one running paragraph — checked with each student at your desk.",
   schwerStep: 6,
   materials: "Deck · ELL 1 and ELL 2 Lesson 6 worksheets · duotangs with the Lesson 5 planning sheet · exercise books for the warm-up · your class list for the formative read",
@@ -97,10 +144,16 @@ module.exports = {
   { type: "walk", part: "1A-B", withExample: true }, { type: "reveals", part: "1A-B", good: true },
   { type: "walk", part: "2A-B", withExample: true }, { type: "reveals", part: "2A-B", good: true },
   { type: "walk", part: "1A-C", withExample: true }, { type: "walk", part: "2A-C", withExample: true },
+  { type: "rows", label: "How your good copy is marked: ELL 1", tag: "The rubric · ELL 1", head: "ELL 1: how your good copy is marked", rows: [
+    ["W4", "Your story in order: beginning, four events with time words, ending."], ["W3", "A feeling: I was ___ because ___."],
+    ["W2", "Joined with and, but or so, with a comma."], ["W8", "Every verb in the past."]] },
+  { type: "rows", label: "How your good copy is marked: ELL 2", tag: "The rubric · ELL 2", head: "ELL 2: how your good copy is marked", rows: [
+    ["W3", "Hook, events, ending, in ONE moment. Show the feeling."], ["W4", "A transition and comma start each event."],
+    ["W5", "Past tense, and was/were ___ing when … once."], ["W7", "Capitals, end marks and dialogue punctuated."]] },
   { type: "rows", label: "Write your draft", tag: "Independent writing", head: "Write your draft", rows: [
     ["Open", "Your Lesson 5 plan, Parts B and C."], ["Write", "One paragraph. Indent the first line."],
     ["Skip", "Write on the lines. The space above is for changes in Lesson 7."],
-    ["Keep", "Every part of your plan, in order."]] },
+    ["Rubric", "The back of your sheet: how your good copy is marked."]] },
   { type: "rows", label: "Mr. Reid will call you up", tag: "While you write", head: "While you write: Mr. Reid will call you up", rows: [
     ["1", "Keep writing Part C."], ["2", "When Mr. Reid says your name, bring your sheet AND your Lesson 5 plan to his desk."],
     ["3", "He checks one thing: every part of your plan is in your draft."], ["4", "Go back and keep writing."]] },
@@ -118,10 +171,10 @@ module.exports = {
     ["Next class", "Revise, edit and write your good copy."]] } ],
  sheets: [
   { lvl: "ELL 1", suffix: "1A", label: "ELL 1", objective: "Write your eight-sentence celebration story from your Lesson 5 plan.",
-    outcomes: "ELL 1  W4 Write a basic paragraph  •  W3 Write sentences with because", vocab,
+    outcomes: "ELL 1  W4 Write a basic paragraph  •  W2 Write compound sentences with and, but, so", vocab, rubric: RUB1,
     remember: "A story is not a list. Indent the first line, then write your eight sentences one after another." },
   { lvl: "ELL 2", suffix: "2A", label: "ELL 2", objective: "Draft your celebration moment from your Lesson 5 plan, mixing long and short sentences.",
-    outcomes: "ELL 2  W3 Write a composition with a beginning, middle and end  •  W4 Use transition words", vocab,
+    outcomes: "ELL 2  W3 Write a composition with a beginning, middle and end  •  W4 Use transition words  •  W2 Connect ideas", vocab, rubric: RUB2,
     remember: "Hook, events with transitions, a shown feeling, one line of dialogue, an ending that shows why it mattered — one paragraph, sentences running on." } ],
  worksheet: { parts: [
   // ---------------- ELL 1 ----------------
@@ -142,15 +195,15 @@ module.exports = {
       { text: "I was tired. / I did not want to go home.  →", ans: "I was tired, but I did not want to go home." },
       { text: "It started to rain. / We ran inside.  →", ans: "It started to rain, so we ran inside." }],
     how: "Take away the first period. Add a comma, then and, but or so. The second sentence starts with a small letter." },
-  { key: "1A-C", lvl: "ELL 1", id: "C", title: "My draft", kind: "open", lines: 10, gap: 560,
+  { key: "1A-C", lvl: "ELL 1", id: "C", title: "My draft", kind: "open", lines: 28, gap: 560,
     instr: "Write your story from your Lesson 5 plan: the beginning, four events with time words, a feeling with because, an action that shows a feeling, and an ending. Indent the first line. Join two sentences with and, but or so. Write on the lines and leave the space above each line for changes.",
     example: { ans: "    Last summer, my family went to my cousin's wedding in Vancouver. First, we put on new clothes, and we took photos. …" },
     how: "Open your Lesson 5 plan. Indent the first line. Write the eight sentences in order, one after another. Every verb is past. The space above each line is for your changes in Lesson 7." },
   { key: "1A-D", lvl: "ELL 1", id: "D", title: "Check your draft", kind: "check",
     instr: "Tick each box when it is true.",
-    checks: ["I indented the first line.", "My sentences run on, not a list.", "All eight parts of my plan are in my draft.",
-      "Sentences 2 to 5 start with time words.", "I joined two sentences with and, but or so.", "Every verb is in the past."],
-    how: "Tick a box only when it is true. An empty box is something to fix before Lesson 7." },
+    checks: ["W4  My story is in order, in one indented paragraph.", "W4  Each event starts with a time word.", "W3  I was ___ because ___, with who + verb.",
+      "W2  I joined a sentence with and, but or so.", "W8  Every verb is in the past.", "W8  went, ate, saw: spelled right."],
+    how: "These are the lines of the rubric on the back. Tick a box only when it is true. An empty box is something to fix before Lesson 7." },
   { key: "1A-E", lvl: "ELL 1", id: "E", title: "Exit ticket", kind: "exit", lines: 2,
     instr: "Copy the one sentence you are proudest of. Then put this sheet in your duotang.",
     items: [{ text: "The sentence I am proudest of is …", reveal: "The sentence I am proudest of is “My little sister fell asleep on two chairs.”" }],
@@ -172,15 +225,15 @@ module.exports = {
     items: [{ text: "The lights went out. / People screamed. / My cousin stood still.  →", ans: "Every light in the hall went out at once, and people screamed in the dark. My cousin stood still." },
       { text: "My sister pulled off the paper. / She opened the small box. / It was Grandma's necklace.  →", ans: "My sister pulled off the paper and opened the small box. It was Grandma's necklace." }],
     how: "Join the first lines with and, when or while. Then stop. The short sentence after a long one makes the reader feel it." },
-  { key: "2A-C", lvl: "ELL 2", id: "C", title: "My draft", kind: "open", lines: 12, gap: 560,
+  { key: "2A-C", lvl: "ELL 2", id: "C", title: "My draft", kind: "open", lines: 20, gap: 560,
     instr: "Write your moment from your Lesson 5 plan: the hook, three or four events with transitions, the feeling shown with no feeling word, one line of dialogue, and the ending. Indent the first line. Use at least one short sentence where the feeling is strongest. Write on the lines and leave the space above each line for changes.",
     example: { ans: "    The music had just started when every light in the hall went out. For a second, nobody moved. …" },
     how: "Open your Lesson 5 plan. Indent the first line. Stay inside ONE moment. Every event starts with a transition. Punctuate your dialogue. The space above each line is for changes in Lesson 7." },
   { key: "2A-D", lvl: "ELL 2", id: "D", title: "Check your draft", kind: "check",
     instr: "Tick each box when it is true.",
-    checks: ["I indented the first line.", "My sentences run on, not a list.", "Every part of my plan is in my draft.",
-      "My draft stays in ONE moment.", "I used a short sentence where the feeling is strongest.", "My dialogue is punctuated."],
-    how: "Tick a box only when it is true. An empty box is something to fix before Lesson 7." },
+    checks: ["W3  A hook inside ONE moment, and an ending that shows why it mattered.", "W3  A feeling shown with no feeling word.", "W4  A transition and comma start each event.",
+      "W5  Past tense, and was/were ___ing when … once.", "W7  Capitals and end marks checked.", "W7  My dialogue: quotation marks, comma inside, said."],
+    how: "These are the lines of the rubric on the back. Tick a box only when it is true. An empty box is something to fix before Lesson 7." },
   { key: "2A-E", lvl: "ELL 2", id: "E", title: "Exit ticket", kind: "exit", lines: 2,
     instr: "Copy the sentence you are proudest of and say why. Then put this sheet in your duotang.",
     items: [{ text: "The sentence I am proudest of, and why …", reveal: "“My cousin stood still.” It is short, so the reader feels the shock." }],
