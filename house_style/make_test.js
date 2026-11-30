@@ -176,7 +176,7 @@ function questionsPacket(T, pb, title) {
     P([R(pb.instr + " Write it on your writing sheet.", { italics: true, color: GREY, size: 24 })], { spacing: { after: 100 }, keepNext: true }),
     box([P([R(pb.mustsLabel || "Your paragraph must have:", { bold: true, color: NAVY, size: 24 })], { spacing: { after: 40 } }),
       ...pb.musts.map(m => P([R("☐  ", { color: BLUE, size: 28 }), R(m, { size: 24 })], { indent: { left: 380, hanging: 380 }, spacing: { after: 30 } }))]));
-  if (D.rubric) body.push(...rubricPage(D.rubric, pb));
+  { const rb = D.rubric || (pb.crit && D.RUB ? rubricFrom(pb) : null); if (rb) body.push(...rubricPage(rb, pb)); }
   return body;
 }
 function answerSheet(T, title) {
@@ -188,15 +188,15 @@ function answerSheet(T, title) {
       { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 220, after: 20 }, keepNext: true }));
     let n = 0;
     s.groups.forEach(g => {
-      if (s.para) { body.push(P([R("Fix each mistake ON this paragraph: cross it out and write the fix above it. There are ten.", { italics: true, color: GREY, size: 22 })], { spacing: { after: 80 } }),
+      if (s.para) { body.push(P([R(`Fix each mistake ON this paragraph: cross it out and write the fix above it. There are ${["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"][s.groups.reduce((x, g) => x + g.items.length, 0)]}.`, { italics: true, color: GREY, size: 22 })], { spacing: { after: 80 } }),
         box([P([R(s.para, { size: 27 })], { spacing: { line: 900 } })]), P([R(`Section ${s.sec} marks:`, { bold: true, color: NAVY, size: 22 }), R(`\t____ / ${s.outOf}`, { bold: true, color: NAVY, size: 22 })], { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 120 } })); return; }
-      g.items.forEach(it => { n++; const m = it.m || 1, two = g.kind !== "blank";
+      g.items.forEach(it => { n++; const m = it.m || 1, two = g.kind !== "blank" && g.kind !== "parablank";
         body.push(P([R(`${n}.\t`, { bold: true }), R("\t"), ...(two ? [] : [mkCol(m)])], { indent: { left: IND, hanging: IND }, tabStops: [{ type: TabStopType.LEFT, position: IND }, ...(two ? [{ type: TabStopType.RIGHT, position: W, leader: LeaderType.UNDERSCORE }] : lineTabs(m))],
           spacing: { before: 240, after: 0, line: 300 }, keepNext: two }));
-        if (two) body.push(P([R("\t"), R("   (paragraph ____)", { size: 22, color: GREY }), mkCol(m)], { indent: { left: IND }, tabStops: [{ type: TabStopType.RIGHT, position: W - 3100, leader: LeaderType.UNDERSCORE }, { type: TabStopType.RIGHT, position: W }],
+        if (two) body.push(P([R("\t"), ...(s.text ? [R("   (paragraph ____)", { size: 22, color: GREY })] : []), mkCol(m)], { indent: { left: IND }, tabStops: [{ type: TabStopType.RIGHT, position: W - 3100, leader: LeaderType.UNDERSCORE }, { type: TabStopType.RIGHT, position: W }],
           spacing: { before: 260, after: 0, line: 300 } })); }); }); });
   body.push(box([P([R(`Part A total`, { bold: true, color: NAVY, size: 28 }), R(`\t____ / ${T.partA}`, { bold: true, color: NAVY, size: 28 })], { tabStops: [{ type: TabStopType.RIGHT, position: W - 400 }] }),
-    P([R("Level (from the slide):  ", { bold: true, color: NAVY, size: 22 }), R("Emerging   ·   Developing   ·   Proficient   ·   Extending", { size: 22 })])], PALE));
+    P([R("Level (from the slide):  ", { bold: true, color: NAVY, size: 22 }), R(D.levelLine || "Emerging   ·   Developing   ·   Proficient   ·   Extending", { size: 22 })])], PALE));
   return body;
 }
 function writingSheet(T, pb, title) {
@@ -205,7 +205,7 @@ function writingSheet(T, pb, title) {
     P([R(pb.instr, { italics: true, color: GREY, size: 22 })], { spacing: { after: 40 } })];
   for (let i = 0; i < pb.lines; i++) body.push(rule(i === 0, false, 0));
   body.push(P([R("Mr. Reid only:  Part B", { bold: true, color: NAVY, size: 22 }), R(`\t____ / ${pb.out}`, { bold: true, color: NAVY, size: 24 })], { tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { before: 160 } }));
-  if (D.rubric) body.push(...rubricPage(D.rubric, pb));
+  { const rb = D.rubric || (pb.crit && D.RUB ? rubricFrom(pb) : null); if (rb) body.push(...rubricPage(rb, pb)); }
   return body;
 }
 
@@ -236,7 +236,7 @@ if (WHICH === "key") {
 } else if (D.split) {
   LEVELS.forEach(l => { const T = D[WHICH][l], pb = D.partB[WHICH][l], hd = `${T.lvl} · Unit ${UNO} · ${TITLE[WHICH]}  ·  Room 148`, base = `${out}/${COURSE}_U0${UNO}_${NAME[WHICH]}`;
     [["Questions", questionsPacket(T, pb, TITLE[WHICH])], ["AnswerSheet", answerSheet(T, TITLE[WHICH])], ["WritingSheet", writingSheet(T, pb, TITLE[WHICH])]].forEach(([k, body]) =>
-      jobs.push(Packer.toBuffer(doc(body, hd)).then(b => { const f = `${base}_${k}_${VER}.docx`; fs.writeFileSync(f, b); console.log("paper", path.basename(f)); }))); });
+      jobs.push(Packer.toBuffer(doc(body, hd)).then(b => { const f = `${base}_${k}_${VER}${LEVELS.length > 1 ? "_" + l : ""}.docx`; fs.writeFileSync(f, b); console.log("paper", path.basename(f)); }))); });
 } else {
   LEVELS.forEach(l => { const T = D[WHICH][l];
     jobs.push(Packer.toBuffer(doc(paper(T, D.partB[WHICH][l], TITLE[WHICH], false), `${T.lvl} · Unit ${UNO} · ${TITLE[WHICH]}  ·  Room 148`))
