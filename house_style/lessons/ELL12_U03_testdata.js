@@ -52,7 +52,7 @@ const unit = {
     { q: "First we cooked", a: "First, we cooked", note: "comma after the time word" }, { q: "they goed", a: "they went" },
     { q: "it was very cold", a: "It was very cold", note: "the capital" }, { q: "everyone eat", a: "everyone ate" },
     { q: "Mina see", a: "Mina saw" }, { q: "at one o'clock", a: "at one o'clock.", note: "the end mark" }] }] } ] },
- "2A": { lvl: "ELL 2", partA: 31, partB: 24, total: 55, sections: [
+ "2A": { lvl: "ELL 2", partA: 30, partB: 24, total: 54, sections: [
   { sec: "A", title: "Transitions", outOf: 5, band: B5, groups: [{ kind: "blank",
     bank: ["Ten minutes later", "That night", "At the end of the night", "That morning", "By the time we arrived", "Halfway there"],
     instr: "These sentences tell one wedding day, in order. Write the transition from the box that fits each one. Use each transition once. The example uses one.",
@@ -73,13 +73,17 @@ const unit = {
     ex: { q: "drop  →  ___", a: "dropped" }, items: [
     { q: "try  →  ___", a: "tried" }, { q: "hope  →  ___", a: "hoped" }, { q: "jog  →  ___", a: "jogged" },
     { q: "study  →  ___", a: "studied" }, { q: "wait  →  ___", a: "waited" }, { q: "chat  →  ___", a: "chatted" }] }] },
-  { sec: "D", title: "Joining words", outOf: 5, band: B5, groups: [{ kind: "blank", bank: ["so", "as soon as", "and", "but", "while", "when"],
+  // v2 Nov 30 (Sean: one right answer per item). These joining words overlap (when fits most as-soon-as and while sentences,
+  // and fits most so/but sentences), so the box drops and / as soon as and each marked sentence is built to take ONE word:
+  // When opens a sentence before a short action; so = result; but = a surprise; because with a present-tense reason.
+  // while is the worked example. Section is now /4.
+  { sec: "D", title: "Joining words", outOf: 4, band: BAND("4", "3", "2", "0–1"), groups: [{ kind: "blank", bank: ["but", "while", "because", "When", "so"],
     instr: "Write a joining word from the box on each line. Use each word once. The example uses one.",
-    ex: { q: "My aunt cooked, ___ my uncle washed the dishes.", a: "and" }, items: [
-    { q: "I was carrying the cake ___ I tripped on the step.", a: "when", note: "a longer action, then a short one stops it" },
-    { q: "My mom was cooking ___ my dad was setting the table.", a: "while", note: "at the same time" },
-    { q: "Everyone clapped ___ the bride walked in.", a: "as soon as", note: "right after" },
-    { q: "It was raining, ___ we danced inside.", a: "so" }, { q: "I was tired, ___ I did not want to go home.", a: "but" }] }] },
+    ex: { q: "My mom was cooking ___ my dad set the table.", a: "while" }, items: [
+    { q: "___ I tripped on the step, I was carrying the cake.", a: "When", note: "opens the sentence; the short action" },
+    { q: "It was raining, ___ we stayed inside.", a: "so", note: "the result" },
+    { q: "I was tired, ___ I did not want to go home.", a: "but", note: "a surprise" },
+    { q: "I did not eat the cake ___ I do not like chocolate.", a: "because", note: "the reason" }] }] },
   { sec: "E", title: "Find and fix", outOf: 10, band: B10,
     para: "It was almost midnight. Mina and her family was standing by the river in Richmond. Her little brother was holding her hand. Suddenly the countdown began. When it reached zero, the first fireworks was so loud that everyone jumped. Her dad carryed her brother on his shoulders so he could see. Then the music stoped. Her mom smile and said, Happy New Year, everyone. Mina looked at the sky and whispered, “I want to remember this”. at that moment, she did not feel far from home",
     fixed: "It was almost midnight. Mina and her family [were] standing by the river in Richmond. Her little brother was holding her hand. [Suddenly, the] countdown began. When it reached zero, the first fireworks [were] so loud that everyone jumped. Her dad [carried] her brother on his shoulders so he could see. Then the music [stopped]. Her mom [smiled] and said, [“Happy New Year, everyone.”] Mina looked at the sky and whispered, [“I want to remember this.”] [At] that moment, she did not feel far from [home.]",
