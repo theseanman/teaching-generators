@@ -220,11 +220,20 @@ function writingSheet(T, pb, title) {
   return body;
 }
 
-function doc(body, headText) {
+// NAME ON EVERY PAGE (standing order, Sean Dec 14 2026; first set Nov 6 2026 but only in make_worksheet.js): every page Sean
+// photo-marks must say whose it is, so every student paper (questions, answer sheet, writing sheet, rubric back) prints
+// "Name: ____" in the running header of every page after the first; page 1 already has the Name/Block/Date line in the body.
+// Papers nobody writes on for marks (the answer key; the split question packet, whose answers go on the answer sheet) pass
+// named=false and keep the plain header.
+function doc(body, headText, named = true) {
+  const plain = () => new Header({ children: [P([R(headText, { size: 18, color: GREY })], { alignment: AlignmentType.RIGHT })] });
+  const nameHdr = () => new Header({ children: [P([R("Name: ", { bold: true, size: 20 }), R("\t", { size: 20 }), R("\t" + headText, { size: 18, color: GREY })],
+    { tabStops: [{ type: TabStopType.RIGHT, position: 4800, leader: LeaderType.UNDERSCORE }, { type: TabStopType.RIGHT, position: W }] })] });
+  const foot = () => new Footer({ children: [P([R("Page ", { size: 18, color: GREY }), new TextRun({ children: [PageNumber.CURRENT], size: 18, color: GREY, font: FONT })], { alignment: AlignmentType.CENTER })] });
   return new Document({ styles: { default: { document: { run: { font: FONT, size: 26 } } } },
-    sections: [{ properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1000, bottom: 900, left: 1080, right: 1080, header: 500, footer: 450 } } },
-      headers: { default: new Header({ children: [P([R(headText, { size: 18, color: GREY })], { alignment: AlignmentType.RIGHT })] }) },
-      footers: { default: new Footer({ children: [P([R("Page ", { size: 18, color: GREY }), new TextRun({ children: [PageNumber.CURRENT], size: 18, color: GREY, font: FONT })], { alignment: AlignmentType.CENTER })] }) },
+    sections: [{ properties: { titlePage: named, page: { size: { width: 12240, height: 15840 }, margin: { top: 1000, bottom: 900, left: 1080, right: 1080, header: 500, footer: 450 } } },
+      headers: named ? { default: nameHdr(), first: plain() } : { default: plain() },
+      footers: named ? { default: foot(), first: foot() } : { default: foot() },
       children: body }] });
 }
 
@@ -243,11 +252,11 @@ if (WHICH === "key") {
   TESTS.forEach((t, ti) => LEVELS.forEach((l, li) => { const T = D[t][l];
     if (ti + li > 0) body.push(P([], { pageBreakBefore: true }));
     body.push(...paper(T, D.partB[t][l], `${TITLE[t]} — Answer Key`, true)); }));
-  jobs.push(Packer.toBuffer(doc(body, KEYHEAD)).then(b => { const f = `${out}/${COURSE}_U0${UNO}_TestKeys_${VER}.docx`; fs.writeFileSync(f, b); console.log("key", path.basename(f)); }));
+  jobs.push(Packer.toBuffer(doc(body, KEYHEAD, false)).then(b => { const f = `${out}/${COURSE}_U0${UNO}_TestKeys_${VER}.docx`; fs.writeFileSync(f, b); console.log("key", path.basename(f)); }));
 } else if (D.split) {
   LEVELS.forEach(l => { const T = D[WHICH][l], pb = D.partB[WHICH][l], hd = `${T.lvl} · Unit ${UNO} · ${TITLE[WHICH]}  ·  Room 148`, base = `${out}/${COURSE}_U0${UNO}_${NAME[WHICH]}`;
     [["Questions", questionsPacket(T, pb, TITLE[WHICH])], ["AnswerSheet", answerSheet(T, TITLE[WHICH])], ["WritingSheet", writingSheet(T, pb, TITLE[WHICH])]].forEach(([k, body]) =>
-      jobs.push(Packer.toBuffer(doc(body, hd)).then(b => { const f = `${base}_${k}_${VER}${LEVELS.length > 1 ? "_" + l : ""}.docx`; fs.writeFileSync(f, b); console.log("paper", path.basename(f)); }))); });
+      jobs.push(Packer.toBuffer(doc(body, hd, k !== "Questions")).then(b => { const f = `${base}_${k}_${VER}${LEVELS.length > 1 ? "_" + l : ""}.docx`; fs.writeFileSync(f, b); console.log("paper", path.basename(f)); }))); });
 } else {
   LEVELS.forEach(l => { const T = D[WHICH][l];
     jobs.push(Packer.toBuffer(doc(paper(T, D.partB[WHICH][l], TITLE[WHICH], false), `${T.lvl} · Unit ${UNO} · ${TITLE[WHICH]}  ·  Room 148`))
