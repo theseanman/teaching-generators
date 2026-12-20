@@ -485,6 +485,45 @@ R.next = (sp, next) => { const s = pres.addSlide(); frame(s, "Next class", "Next
   if (sp.sub) T(s, sp.sub, 3.3, TOP + 1.45, 6.0, Math.min(textH(sp.sub, 6.0, MIN) + 0.1, BOT - TOP - 1.5), { fontSize: MIN, color: BLUE });
   if (sp.items) sp.items.slice(0, 3).forEach((t, i) => T(s, `${i + 1}.  ${t}`, 3.3, TOP + 1.5 + i * 0.62, 6.0, 0.58, { fontSize: MIN })); };
 
+// ---------- CHECK-OUT (Sean, Dec 20 2026; English 8 from Unit 4) ----------
+// Replaces the exit ticket. Two slides that both carry the QR code: (a) block + lesson number, the "I can" goal and today's
+// one-answer question; (b) the numbered activity list for "which helped most", plus the enjoyment reminder.
+// The QR is drawn as vector squares (crisp on the projector); no form link yet = a labelled placeholder and a build warning.
+const COK = CO.checkout || {};
+const coActs = sp => sp.activities || L.shape.map(it => it[0]).filter(t => !/check-out|agenda/i.test(t));
+function qr(s, x, y, d) {
+  card(s, x, y, d, d, WHITE, LINE);
+  if (!COK.formUrl) { T(s, "QR CODE\nform link not set yet", x, y, d, d, { ref: true, fontSize: 14, bold: true, color: GREY, align: "center", valign: "middle" }); return; }
+  const q = require("qrcode").create(COK.formUrl, { errorCorrectionLevel: "M" }).modules, n = q.size, m = (d - 0.16) / (n + 2), x0 = x + 0.08 + m, y0 = y + 0.08 + m;
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { if (!q.get(r, c) || (c > 0 && q.get(r, c - 1))) continue;
+    let e = c; while (e + 1 < n && q.get(r, e + 1)) e++;   // one rectangle per run of dark modules
+    s.addShape(pres.shapes.RECTANGLE, { x: x0 + c * m, y: y0 + r * m, w: (e - c + 1) * m + 0.002, h: m + 0.002, fill: { color: "000000" }, line: { color: "000000", width: 0 } }); } }
+const QRD = 3.55;
+R.checkout = (sp, next, which) => { const s = pres.addSlide();
+  if (which === "a") { frame(s, "Check-out \u00B7 on your phone", `Check-out: Block ${COK.blocks || ""}, Lesson ${M.lesson}`, next);
+    const d = 2.6; qr(s, 0.4, TOP, d);
+    T(s, "Scan, sign in, answer", 0.4, TOP + d + 0.08, d, BOT - TOP - d - 0.08, { fontSize: MIN, bold: true, color: ACC, align: "center" });
+    const x = 3.2, w = 6.4, lw = w - 0.5, goal = sp.canDo || OBJ;
+    const rows = [["TODAY\u2019S GOAL: HOW WELL CAN YOU DO IT? (1\u20134)", goal], ["TODAY\u2019S QUESTION", sp.question]];
+    const box = stack(rows.map(r => textH(r[1], lw, MIN) + 0.42), TOP, BOT, 0.12, 9);
+    rows.forEach(([lab, t], i) => { const { y, h } = box[i]; fits("check-out " + lab.toLowerCase(), t, lw, h - 0.38);
+      card(s, x, y, w, h, i ? TINT : PALE, i ? TLINE : LINE);
+      T(s, lab, x + 0.25, y + 0.07, lw, 0.24, { ref: true, fontSize: 11, bold: true, color: ACC, charSpacing: 1 });
+      T(s, t, x + 0.25, y + 0.33, lw, h - 0.36, { fontSize: MIN, bold: true, color: NAVY }); }); return; }
+  frame(s, "Check-out \u00B7 on your phone", "Which activity helped you most?", next);
+  const acts = sp.slice, eh = coEnjoyH(), cols = acts.length > 4 ? 2 : 1, cw = cols === 2 ? 4.5 : 9.2, per = Math.ceil(acts.length / cols);
+  for (let c = 0; c < cols; c++) { const sl = acts.slice(c * per, c * per + per), x = 0.4 + c * (cw + 0.2);
+    const box = stack(sl.map(a => needText(a, cw - 0.9)), TOP, BOT - eh - 0.12, 0.1);
+    sl.forEach((a, i) => { const { y, h } = box[i]; card(s, x, y, cw, h, PALE, LINE); numDot(s, c * per + i + 1, x + 0.14, y + (h - 0.5) / 2, 0.5);
+      T(s, a, x + 0.8, y, cw - 0.9, h, { fontSize: MIN, bold: true, color: NAVY, valign: "middle" }); }); }
+  const y = BOT - eh; card(s, 0.4, y, 9.2, eh, AMBER, AMBERL);
+  T(s, CO_ENJOY, 0.65, y, 8.7, eh, { fontSize: MIN, bold: true, color: NAVY, valign: "middle" }); };
+const CO_ENJOY = "Last question: how much did you enjoy today? 1 to 4", coEnjoyH = () => textH(CO_ENJOY, 8.7, MIN) + 0.16;
+const coActsFit = acts => { const cols = acts.length > 4 ? 2 : 1, cw = cols === 2 ? 4.5 : 9.2, per = Math.ceil(acts.length / cols);
+  let worst = 0; for (let c = 0; c < cols; c++) { const sl = acts.slice(c * per, c * per + per);
+    worst = Math.max(worst, sl.reduce((a, t) => a + needText(t, cw - 0.9), 0) + 0.1 * MIN / BASE * (sl.length - 1)); }
+  return worst <= BOT - TOP - coEnjoyH() - 0.12; };
+const CHECKOUTS = [];
 
 // ---------- two-level additions (ELL 1/2): warm-up drills, full texts, split-screen texts ----------
 // drill row: question with its blank, or the blank filled in blue once revealed
@@ -741,6 +780,13 @@ const LISTOF = { goals: sp => sp.items, warmup: sp => sp.prompts, rows: sp => sp
 function expand(sp) {
   if (sp.type === "routines") return (CO.routines || []).forEach(expand);
   const lab = sp.label || ({ title: "Today\u2019s lesson", goals: "Today\u2019s goals", handout: "Hand out the worksheet", vocab: "Key vocabulary", match: "Match the word" }[sp.type]);
+  if (sp.type === "checkout") { const acts = coActs(sp);
+    if (!COK.formUrl) WARN.push("check-out: no form link in courses/" + CO.code + ".js (checkout.formUrl) \u2014 the QR is a placeholder");
+    CHECKOUTS.push({ unit: M.unit, lesson: M.lesson, title: M.title, canDo: sp.canDo || OBJ, question: sp.question, answer: sp.answer, accept: sp.accept || [],
+      activities: acts.map((t, i) => ({ n: i + 1, title: t, type: ((L.shape.find(it => it[0] === t) || [])[1]) || "" })) });
+    push(lab || "Check-out", n => R.checkout(sp, n, "a"), null);
+    const Sa = oneSize("check-out activity list", () => coActsFit(acts)) || BASE;
+    return push(lab || "Check-out", n => withSize(Sa, () => R.checkout({ ...sp, slice: acts }, n, "b"))); }
   if (sp.type === "handout") { push(lab, n => R.handout(sp, n)); pageList().forEach((pg, i) => push(`${pg.lvl ? pg.lvl + " w" : "W"}orksheet page ${pg.n}`, n => R.page(sp, n, i, pg))); return; }
   if (sp.type === "pages") { pageList().forEach((pg, i) => push(`${pg.lvl ? pg.lvl + " w" : "W"}orksheet page ${pg.n}`, n => R.page(sp, n, i, pg))); return; }
 
@@ -856,4 +902,5 @@ slides.forEach((sl, i) => { let n = sl.next;
 const name = TH.fileName(CO, M, "Deck", VER);
 if (SMALL.length) { console.error(`READABILITY FAIL \u2014 ${SMALL.length} student-facing string(s) under ${MIN} pt:\n  ` + SMALL.slice(0, 12).join("\n  ")); process.exit(1); }
 if (WARN.length) { console.error("FIT WARNINGS (text may overflow; shorten in the lesson file):\n  " + WARN.join("\n  ")); if (!process.env.ALLOW_WARN) process.exit(1); }
+if (CHECKOUTS.length) fs.writeFileSync(path.join(ODIR, "checkout.json"), JSON.stringify({ course: CO.code, formUrl: COK.formUrl || "", ...CHECKOUTS[0] }, null, 1));
 pres.writeFile({ fileName: path.join(ODIR, name + ".pptx") }).then(() => console.log("deck ok:", name, slides.length, "slides" + (MATCHSIZES.length ? "; match slide at " + MATCHSIZES.join(", ") + " pt" : "") + (DRILLSIZES.length ? "; drills: " + DRILLSIZES.join(" / ") + " pt" : "") + (ONESIZES.length ? "\n  shrunk to one slide: " + ONESIZES.join(" pt, ") + " pt" : "")));

@@ -30,5 +30,16 @@ L.sequence.forEach(s => { if (["walk", "reveals", "exit"].includes(s.type)) need
 ids.forEach(id => need(L.sequence.some(s => s.type === "walk" && s.part === id) || L.sequence.some(s => s.type === "exit" && s.part === id), `Part ${id} is never walked through in the deck`));
 need(L.sequence.some(s => s.type === "next" || s.type === "nextshape"), "deck has no Next-class slide");
 if (L.sequence.some(s => s.type === "routines")) need(CO.routines && CO.routines.length, "lesson asks for routines but the course file has none");
+// CHECK-OUT (Sean, Dec 20 2026): courses with CO.checkout end every lesson from CO.checkout.fromUnit on with a phone check-out,
+// which REPLACES the worksheet exit ticket. Test/quiz-marking decks are exempt.
+if (CO.checkout && !L.testDeck && Number(L.meta.unit) >= (CO.checkout.fromUnit || 1)) {
+  const co = L.sequence.filter(s => s.type === "checkout");
+  need(co.length === 1, "check-out: this course needs exactly one { type: \"checkout\" } slide block (it replaces the exit ticket)");
+  need(!parts.some(p => p.kind === "exit") && !L.sequence.some(s => s.type === "exit"), "check-out: remove the exit-ticket Part and slide \u2014 the check-out replaces it");
+  co.forEach(c => { need(c.question && c.question.length > 10, "check-out: question missing");
+    need(c.answer, "check-out: answer (the key, teacher-only) missing \u2014 the weekly report marks against it");
+    const acts = (c.activities || L.shape.map(it => it[0]).filter(t => !/check-out|agenda/i.test(t)));
+    need(acts.length >= 2 && acts.length <= 8, `check-out: ${acts.length} activities \u2014 the form offers 1 to 8`); });
+}
 if (err.length) { console.error("LESSON CHECK FAILED:\n  " + err.join("\n  ")); process.exit(1); }
 console.log("lesson check ok:", parts.length, "Parts,", L.sequence.length, "sequence blocks");

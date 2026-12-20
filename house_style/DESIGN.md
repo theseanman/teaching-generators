@@ -83,3 +83,12 @@ Everything that differs between courses: code, room, teacher, competency chips, 
 `bash build.sh lessons/<LESSON>.js [worksheet-version] [deck-version]` runs, in order: parse check → `check_lesson.js` (plan steps complete, every Part has an example and walkthrough text, answers in bank, bank not in answer order, exit ticket last, every Part walked through, a Next-class slide) → worksheet → page crops and reveals → help slip → deck (**fails on fit warnings**: text over its character budget) → PowerPoint validation.
 
 Outputs land in `out/<LESSON>/`. Visual check before delivery: render the deck and compare against the reference.
+
+## Check-out (English 8 from Unit 4, Sean Dec 20 2026)
+Replaces the worksheet exit ticket. In the lesson's `sequence`, where the exit ticket was:
+`{ type: "checkout", canDo: "I can … (short)", question: "one question with ONE right answer", answer: "key", accept: ["other spellings"] }`
+Optional `activities: [...]` (1–8 titles); by default the shape-of-the-day titles are used, minus check-out and agenda items.
+Two slides: (a) QR + "Block F or H, Lesson N" + goal (confidence 1–4) + question; (b) numbered activities + enjoyment 1–4.
+The form link lives in `courses/ENG8.js` → `checkout.formUrl`; until it is set the QR is a placeholder and the build warns.
+`check_lesson.js` requires one check-out and no exit-ticket Part/slide for ENG8 Unit 4+ (quiz decks exempt).
+Each build writes `out/<ID>/checkout.json` (question, key, numbered activities with their types) for the weekly report.

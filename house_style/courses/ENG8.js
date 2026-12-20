@@ -10,5 +10,12 @@ module.exports = {
     sample: { name: "Jordan P.", date: "Oct 14", need: "Part A, question 3",
       question: ["Is it enough to say the narrator is nervous,", "or do I have to copy a line from the passage?"],
       reply: ["Both. Say what you think, then copy the", "words that made you think it. Try line 11."] } },
-  routines: []
+  routines: [],
+  // CHECK-OUT (Sean, Dec 20 2026): from Unit 4 (Jan 2027) every English 8 lesson ends with a phone check-out in place of the
+  // worksheet exit ticket — QR to one reusable Microsoft Form (district sign-in records names; only Sean sees responses).
+  // Form fields, in order: Block (F/H) · Lesson number · confidence on today's "I can" goal 1–4 · answer to today's question ·
+  // most helpful activity (number from the slide, 1–8) · enjoyment 1–4. The question, its key and the numbered activity list
+  // live in the lesson file; render_deck.js writes them to out/<ID>/checkout.json for the weekly report.
+  // formUrl: paste the form's student share link here. Until it is set, the slide prints a placeholder and the build warns.
+  checkout: { fromUnit: 4, formUrl: "", blocks: "F or H" }
 };
