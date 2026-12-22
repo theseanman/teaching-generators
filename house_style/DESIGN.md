@@ -98,3 +98,6 @@ Each build writes `out/<ID>/checkout.json` (question, key, numbered activities w
 set `printed: "printed/<LESSON>.pdf"` and copy the sheet's exact wording into `worksheet.parts`. Never put a PDF with student names in this repo.
 From Unit 4 the shape of the day always fits one slide (it shrinks). `python3 make_kahoot.py kahoot/<LESSON>.json <out.xlsx>` makes the vocabulary Kahoot.
 Until the check-out form link is set, builds stop on that one warning: run with `ALLOW_WARN=1`.
+Two-level printed lessons set `printed: { "ELL 1": "...pdf", "ELL 2": "...pdf" }`. New options: `{ type: "menu" }` (numbered two-column list on one slide),
+`one: true` on `prose` (whole text on one slide), and `paras: [...]` on both texts of a `text2` (one slide per matching paragraph).
+From Unit 4 ELL3 and ELL12 also end with the phone check-out (trial, Dec 21 2026).

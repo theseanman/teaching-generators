@@ -800,6 +800,13 @@ function expand(sp) {
     push(lab || "Check-out", n => R.checkout(sp, n, "a"), null);
     const Sa = oneSize("check-out activity list", () => coActsFit(acts)) || BASE;
     return push(lab || "Check-out", n => withSize(Sa, () => R.checkout({ ...sp, slice: acts }, n, "b"))); }
+  // MENU (Dec 21 2026): a numbered list students choose from, two columns, always one slide. { type: "menu", tag, head, from, items: [text] }
+  if (sp.type === "menu") { const per = Math.ceil(sp.items.length / 2), need = it => textH(it, 3.6, MIN) + 0.08;
+    const rows = () => Array.from({ length: per }, (_, i) => Math.max(...[sp.items[i], sp.items[i + per]].filter(Boolean).map(need)));
+    const Sm = oneSize(`menu "${lab || sp.head}"`, () => rows().reduce((a, b) => a + b, 0) + 0.05 * (per - 1) <= BOT - TOP) || BASE;
+    return push(lab || sp.head, n => withSize(Sm, () => { const s = pres.addSlide(); frame(s, sp.tag, sp.head, n); const box = stack(rows(), TOP, BOT, 0.05);
+      sp.items.forEach((it, k) => { const c = k < per ? 0 : 1, { y, h } = box[k - c * per], x = 0.4 + c * 4.65; card(s, x, y, 4.55, h, c ? TINT : PALE, c ? TLINE : LINE);
+        numDot(s, (sp.from || 1) + k, x + 0.12, y + (h - 0.42) / 2, 0.42); T(s, it, x + 0.68, y, 3.8, h, { fontSize: MIN, valign: "middle" }); }); })); }
   if (sp.type === "handout") { push(lab, n => R.handout(sp, n)); pageList().forEach((pg, i) => push(`${pg.lvl ? pg.lvl + " w" : "W"}orksheet page ${pg.n}`, n => R.page(sp, n, i, pg))); return; }
   if (sp.type === "pages") { pageList().forEach((pg, i) => push(`${pg.lvl ? pg.lvl + " w" : "W"}orksheet page ${pg.n}`, n => R.page(sp, n, i, pg))); return; }
 
@@ -831,8 +838,15 @@ function expand(sp) {
       if (nx) { const [nl, nq] = nx; if (nl === li) hi = nq; else st = { label: `Next question \u00B7 ${sp.lvls[nl].lvl} \u00B7 #${nq + 1}`, q: qtext(sp.lvls[nl].items[nq]) }; }
       push(`Part ${sp.part} answers`, n => drillAll(pres.addSlide(), sp, sp.lvls[li], lays[li], upto, hi, st, false, `Warm-up answers \u00B7 Part ${sp.part} \u00B7 ${kk} of ${of}`, n), kk < of ? null : undefined); });
     return; }
+  // one: true = the whole short text on ONE slide, shrunk to the largest size that fits (Dec 21 2026)
+  if (sp.type === "prose" && sp.one) { const tx = L.texts[sp.text], So = oneSize(`text "${tx.title}"`, () => textH(tx.body, 8.7, MIN) <= BOT - TOP - 0.34) || BASE;
+    return push(sp.label || tx.title, n => withSize(So, () => R.prose(sp, n, tx.body, 1, 1))); }
   if (sp.type === "prose") { const tx = L.texts[sp.text], ch = splitWords(tx.body, 8.7, BOT - TOP - 0.34);
     return ch.forEach((c, i) => push(sp.label || tx.title, n => R.prose(sp, n, c, i + 1, ch.length), i < ch.length - 1 ? null : undefined)); }
+  // texts with paras: one slide per paragraph, so both levels show the SAME moment side by side (no empty panels)
+  if (sp.type === "text2" && L.texts[sp.a].paras) { const pa = L.texts[sp.a].paras, pb = L.texts[sp.b].paras, m = pa.length;
+    const S2 = oneSize(`side by side "${sp.label}"`, () => [...pa, ...pb].every(x => textH(x, 4.2, MIN) <= BOT - TOP - 0.5)) || BASE;
+    pa.forEach((x, i) => push(sp.label || "Side by side", n => withSize(S2, () => R.text2(sp, n, x, pb[i], i + 1, m)), i < m - 1 ? null : undefined)); return; }
   if (sp.type === "text2") { const room = BOT - TOP - 0.5, a = splitWords(L.texts[sp.a].body, 4.2, room), b = splitWords(L.texts[sp.b].body, 4.2, room), m = Math.max(a.length, b.length);
     for (let i = 0; i < m; i++) push(sp.label || "Side by side", n => R.text2(sp, n, a[i], b[i], i + 1, m), i < m - 1 ? null : undefined); return; }
   if (sp.type === "nextshape") { const cd = sp.noCountdown ? 0 : CDH(); let at = 0; return pack(sp.items, needShape, BOT - TOP - (cd ? cd + 0.08 : 0)).forEach((sl, i, a) => { const from = at; at += sl.length;

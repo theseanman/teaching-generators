@@ -2,6 +2,7 @@
 module.exports = {
   code: "ELL3", name: "ELL 3", room: "148", teacher: "Mr. Reid",
   comp: ["COM", "TH", "PS"],
+  englishOnly: true,
   helpSlip: {
     tagline: "Stuck? Ask. Good writers ask for help.",
     sample: { name: "Mina K.", date: "Sep 14", need: "Part D, question 2",
@@ -20,5 +21,7 @@ module.exports = {
       steps: ["Take a slip from the box. You do not need to ask me first.", "Tick what you want me to check.", "Write exactly what you need help with, and your question in words.", "Hand it to me and keep working. It comes back with my answer in the box."] },
     { type: "imagebullets", label: "What a help slip looks like", tag: "How our class works", head: "A help slip, filled in", image: "helpslip-filled.png",
       title: "What makes this a good help slip",
-      bullets: ["It says exactly where: Part D, question 2.", "It asks a real question in words \u2014 not just \u201CI don\u2019t get it.\u201D", "Mina kept working while she waited.", "Asking for help is not a problem. It is how writers get better."] } ]
+      bullets: ["It says exactly where: Part D, question 2.", "It asks a real question in words \u2014 not just \u201CI don\u2019t get it.\u201D", "Mina kept working while she waited.", "Asking for help is not a problem. It is how writers get better."] } ],
+  // Phone check-out trial (Sean, Dec 21 2026: "let’s give it a try"); same Microsoft Form set-up as ENG8, one form per course.
+  checkout: { fromUnit: 4, formUrl: "", blocks: "C or G" }
 };

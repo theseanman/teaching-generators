@@ -5,5 +5,7 @@ module.exports = {
   levels: true, glyph: 0.47,                 // two worksheets per lesson; typed walkthroughs with the worked example; tick-box checks listed
   comp: ["COM", "TH", "PS"],
   englishOnly: true,            // the yield sign is allowed; each speaking activity opts in
+  // Phone check-out trial (Sean, Dec 21 2026: "let’s give it a try"); both levels answer the same form.
+  checkout: { fromUnit: 4, formUrl: "", blocks: "A or E" },
   routines: []
 };
