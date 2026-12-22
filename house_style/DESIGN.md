@@ -30,7 +30,7 @@ Font: Calibri throughout. Cards are solid tint with a visible outline — never 
 - **Icon panels:** activity slides without a worksheet image carry a relevant icon (exercise book, duotang, partners, pen, calendar).
 
 ### Order (the teaching arc)
-1. Lesson plan — teacher slides, "skip when presenting": objective, outcomes, materials, TIMED steps with FULL descriptions, differentiation, assessment, homework, watch-for. Splits over as many slides as needed.
+1. Lesson plan — teacher slides, "skip when presenting": the INTENT HEADING first (goal, 2–3 key steps, end state, then "If something goes wrong, come back to these three lines."; required from Unit 4), then objective, outcomes, materials, TIMED steps with FULL descriptions, differentiation, assessment, homework, watch-for. Splits over as many slides as needed.
 2. Shape of the day — numbered, each item with its activity type in brackets.
 3. Course routines (when the lesson includes them): section heading, exercise book, duotang, help slip, filled sample slip.
 4. Warm-up (students write in the exercise book).
@@ -64,7 +64,7 @@ The worksheet section is shown and answers appear **in blue inside the blanks**,
 course            "ELL3"  → loads courses/ELL3.js
 meta              { unit, unitTitle, lesson, title, subtitle, month }
 banner            { obj, std, lit:[chips lit] }
-plan              { objective, outcomes, materials, timing, steps:[[min, title, full description]], diff, assess, homework, watch }
+plan              { intent: { goal, keySteps: [2–3], endState }, schwerpunkt, objective, outcomes, materials, timing, steps:[[min, title, full description]], diff, assess, homework, watch }
 shape             [[item, activity type]]
 sequence          ordered slide blocks (below)
 worksheet         { objective, outcomes, parts:[...] }   Part kinds: cloze | lines | open | check | exit

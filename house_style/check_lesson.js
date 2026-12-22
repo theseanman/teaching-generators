@@ -8,6 +8,11 @@ need(L.banner && L.banner.obj && L.banner.std, "banner: obj and std are required
 need(L.plan && L.plan.steps && L.plan.steps.length, "plan: steps missing");
 (L.plan.steps || []).forEach((s, i) => need(s.length === 3 && s[2].length > 20, `plan step ${i + 1}: needs [minutes, title, full description]`));
 ["materials", "diff", "assess", "homework", "watch"].forEach(k => need(L.plan[k], `plan.${k} missing`));
+// COMMANDER'S INTENT HEADING (Sean, Dec 21 2026): required from Unit 4 on; earlier units were taught before the rule and still rebuild without it
+if (L.plan.intent || Number(L.meta.unit) >= 4) { const N = L.plan.intent || {};
+  need(N.goal, "plan.intent.goal missing \u2014 why today's lesson matters, one sentence");
+  need(Array.isArray(N.keySteps) && N.keySteps.length >= 2 && N.keySteps.length <= 3, "plan.intent.keySteps: needs 2 or 3 things that must happen");
+  need(N.endState, "plan.intent.endState missing \u2014 what students have finished and what is on the desk"); }
 need(L.shape && L.shape.length, "shape of the day missing");
 // a test-marking deck (L.testDeck, Oct 16 2026) prints no worksheet: the test paper is the sheet
 const parts = L.testDeck ? [] : L.worksheet.parts; if (!L.testDeck) need(parts.length, "worksheet has no Parts");

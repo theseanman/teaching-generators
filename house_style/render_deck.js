@@ -164,7 +164,7 @@ function strip(s, st) { if (!st) return; const h = stripH(st.q), y = BOT - h;
   card(s, 0.4, y, 9.2, h, AMBER, AMBERL);
   T(s, st.label.toUpperCase(), 0.65, y + 0.07, 8.7, 0.24, { ref: true, fontSize: 11, bold: true, color: "B07A00", charSpacing: 2 });
   T(s, st.q, 0.65, y + 0.34, SW, h - 0.38, { fontSize: MIN, bold: true, color: NAVY }); }
-const R = {};
+const R = {}, INTENTH = 1.24;
 R.plan = (sp, next, part, steps, first, total) => { const s = pres.addSlide(); s.background = { color: "F4F8FC" };
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 10, h: 0.34, fill: { color: NAVY }, line: { color: NAVY } });
   T(s, `LESSON PLAN ${part} OF ${total}  \u00B7  TEACHER SLIDE  \u00B7  SKIP WHEN PRESENTING`, 0.3, 0.09, 7, 0.18, { ref: true, fontSize: 8.5, bold: true, color: WHITE, charSpacing: 2 });
@@ -172,15 +172,25 @@ R.plan = (sp, next, part, steps, first, total) => { const s = pres.addSlide(); s
   T(s, `${CO.display || CO.code} \u2014 Unit ${M.unit}: ${M.unitTitle} \u2014 Lesson ${M.lesson}: ${M.title}`, 0.3, 0.42, 9.4, 0.25, { ref: true, fontSize: 13, bold: true, color: NAVY });
   const P = L.plan; let y = 0.75;
   if (part === 1) {
-    T(s, [{ text: "Objective  ", options: { bold: true, color: ACC } }, { text: P.objective + "   " }, { text: "Outcomes  ", options: { bold: true, color: ACC } }, { text: P.outcomes }], 0.3, 0.7, 9.4, 0.36, { ref: true, fontSize: 9 });
-    T(s, [{ text: "Materials  ", options: { bold: true, color: ACC } }, { text: P.materials }], 0.3, 1.07, 9.4, 0.36, { ref: true, fontSize: 9 });
-    budget("plan objective+outcomes", P.objective + P.outcomes, 260); budget("plan materials", P.materials, 250); y = 1.5;
+    // COMMANDER'S INTENT HEADING (standing order Dec 21 2026): goal / key steps / end state at the very top of page 1, above the
+    // objective and in addition to the Schwerpunkt. plan.intent = { goal, keySteps: [2-3], endState }. Required from Unit 4 (check_lesson.js).
+    const dy = P.intent ? INTENTH + 0.06 : 0;
+    if (P.intent) { const N = P.intent, ks = N.keySteps.map((k, i) => `(${i + 1}) ${k}`).join("  ");
+      budget("plan intent goal", N.goal, 105); budget("plan intent key steps", ks, 205); budget("plan intent end state", N.endState, 205);
+      card(s, 0.3, 0.72, 9.4, INTENTH, PALE, BLUE);
+      [["Goal", N.goal, 0.76, 0.22], ["Key steps", ks, 0.98, 0.38], ["End state", N.endState, 1.36, 0.38]].forEach(([k, v, ry, rh]) => {
+        T(s, k, 0.42, ry, 0.95, rh, { ref: true, fontSize: 11, bold: true, color: BLUE });
+        T(s, v, 1.37, ry, 8.23, rh, { ref: true, fontSize: 11, color: NAVY }); });
+      T(s, "If something goes wrong, come back to these three lines.", 0.42, 1.75, 9.1, 0.18, { ref: true, fontSize: 9.5, bold: true, italic: true, color: BLUE }); }
+    T(s, [{ text: "Objective  ", options: { bold: true, color: ACC } }, { text: P.objective + "   " }, { text: "Outcomes  ", options: { bold: true, color: ACC } }, { text: P.outcomes }], 0.3, 0.7 + dy, 9.4, 0.36, { ref: true, fontSize: 9 });
+    T(s, [{ text: "Materials  ", options: { bold: true, color: ACC } }, { text: P.materials }], 0.3, 1.07 + dy, 9.4, 0.36, { ref: true, fontSize: 9 });
+    budget("plan objective+outcomes", P.objective + P.outcomes, 260); budget("plan materials", P.materials, 250); y = 1.5 + dy;
     // SCHWERPUNKT (standing order Oct 17 2026): teacher-only highlighted callout directly under the objective. Opt-in: plan.schwerpunkt
-    if (P.schwerpunkt) { budget("plan schwerpunkt", P.schwerpunkt, 170); card(s, 0.3, 1.45, 9.4, 0.36, AMBER, AMBERL);
-      T(s, [{ text: "Schwerpunkt = ", options: { bold: true, color: "B07A00" } }, { text: P.schwerpunkt, options: { bold: true, color: NAVY } }], 0.42, 1.47, 9.2, 0.32, { ref: true, fontSize: 9.5, valign: "middle" }); y = 1.87; } }
+    if (P.schwerpunkt) { budget("plan schwerpunkt", P.schwerpunkt, 170); card(s, 0.3, 1.45 + dy, 9.4, 0.36, AMBER, AMBERL);
+      T(s, [{ text: "Schwerpunkt = ", options: { bold: true, color: "B07A00" } }, { text: P.schwerpunkt, options: { bold: true, color: NAVY } }], 0.42, 1.47 + dy, 9.2, 0.32, { ref: true, fontSize: 9.5, valign: "middle" }); y = 1.87 + dy; } }
   if (steps.length) {
     T(s, "TIMED SEQUENCE" + (part > 1 ? " (continued)" : "") + (P.timing ? "  \u00B7  " + P.timing : ""), 0.3, y, 9, 0.2, { ref: true, fontSize: 8.5, bold: true, color: GREY, charSpacing: 1 }); y += 0.24; }
-  const rowH = part === 1 ? 0.56 : 0.50;
+  const rowH = part === 1 && !P.intent ? 0.56 : 0.50;
   steps.forEach((stp, i) => { const n = first + i + 1, sw = P.schwerStep === first + i; budget(`plan step ${n}`, stp[1] + stp[2], 390);
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.3, y, w: 9.4, h: rowH - 0.05, rectRadius: 0.04, fill: { color: sw ? AMBER : WHITE }, line: { color: sw ? AMBERL : "C9DCEE", width: sw ? 1.5 : 0.75 } });
     numDot(s, n, 0.38, y + (rowH - 0.05 - 0.3) / 2, 0.3);
@@ -756,7 +766,7 @@ const push = (label, draw, next) => slides.push({ label, draw, next });
     else if (lay.per.some(p => p.S < 20)) notes.push(`Warm-up Part ${sp.part} side by side at ` + lay.per.map((p, i) => `${sp.lvls[i].lvl} ${p.S} pt`).join(", ") + ".");
   });
   if (notes.length) { L.plan.watch = "SLIDE NOTE: " + notes.join(" ") + " " + (L.plan.watch || ""); console.log("  warm-up sizes: " + notes.join(" ")); } }
-const P = L.plan, st = P.steps, P1 = P.schwerpunkt ? 6 : 7, pages = [st.slice(0, P1)]; for (let i = P1; i < st.length; i += 6) pages.push(st.slice(i, i + 6));
+const P = L.plan, st = P.steps, P1 = (P.schwerpunkt ? 6 : 7) - (P.intent ? 2 : 0), pages = [st.slice(0, P1)]; for (let i = P1; i < st.length; i += 6) pages.push(st.slice(i, i + 6));
 if (pages.length === 1 || pages[pages.length - 1].length > 5) pages.push([]);
 let first = 0; pages.forEach((pg, k) => { const f = first; push("Lesson plan", () => R.plan({}, null, k + 1, pg, f, pages.length), null); first += pg.length; });
 
