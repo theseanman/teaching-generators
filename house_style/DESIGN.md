@@ -64,7 +64,7 @@ The worksheet section is shown and answers appear **in blue inside the blanks**,
 course            "ELL3"  → loads courses/ELL3.js
 meta              { unit, unitTitle, lesson, title, subtitle, month }
 banner            { obj, std, lit:[chips lit] }
-plan              { intent: { goal, keySteps: [2–3], endState }, schwerpunkt, objective, outcomes, materials, timing, steps:[[min, title, full description]], diff, assess, homework, watch }
+plan              { intent: { goal, keySteps: [2–3], endState }, schwerpunkt, objective, outcomes, prep: [[item, what to do, first needed]] (required from Unit 4), materials, timing, steps:[[min, title, full description]], diff, assess, homework, watch }
 shape             [[item, activity type]]
 sequence          ordered slide blocks (below)
 worksheet         { objective, outcomes, parts:[...] }   Part kinds: cloze | lines | open | check | exit

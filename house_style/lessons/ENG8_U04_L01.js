@@ -42,6 +42,7 @@ module.exports = {
   outcomes: "Comprehend & Connect: evaluate relevance, accuracy and reliability · purposes of text",
   schwerpunkt: "every student can name a text’s REAL purpose and point to the exact line that proves it. Won in Part D, the evidence lines.",
   schwerStep: 6,
+  prep: [["role cards", "cut each page into 4, one set per agency (or set out one uncut page per agency)", "Mon Jan 4, Block F"]],
   materials: "Deck · Kahoot open in a second tab · Class 1 worksheet and Agency Folder cover, one each · per agency: role cards and Product Licence · your team list · timer.",
   timing: "80 minutes",
   steps: [

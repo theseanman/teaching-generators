@@ -27,6 +27,7 @@ module.exports = {
   outcomes: "W8 · W7 · W5",
   schwerpunkt: "every student writes a paragraph whose FIRST sentence gives the real reason. Won in Part B, the Why Chain.",
   schwerStep: 2,
+  prep: [["question slips", "cut each page into 4", "Mon Jan 4, Block G"]],
   materials: "Deck · Kahoot open in a second tab · Class 1 worksheet and Why Files folder cover, one each · question menu sign-up (your copy) · question slips, cut · timer.",
   timing: "80 minutes",
   steps: [

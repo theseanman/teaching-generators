@@ -30,6 +30,7 @@ module.exports = {
   outcomes: "ELL 1: W4 · W3 · W5. ELL 2: W2 · W4 · W7.",
   schwerpunkt: "every student writes sentences that hold BOTH places: here and there. Won in Part B, One thing, two places.",
   schwerStep: 2,
+  prep: [],
   materials: "Deck · Kahoot open in a second tab · Class 1 worksheets, ELL 1 and ELL 2 · museum folder covers · topic board sign-up (your copy) · timer.",
   timing: "80 minutes",
   steps: [

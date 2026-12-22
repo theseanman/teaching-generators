@@ -13,6 +13,13 @@ if (L.plan.intent || Number(L.meta.unit) >= 4) { const N = L.plan.intent || {};
   need(N.goal, "plan.intent.goal missing \u2014 why today's lesson matters, one sentence");
   need(Array.isArray(N.keySteps) && N.keySteps.length >= 2 && N.keySteps.length <= 3, "plan.intent.keySteps: needs 2 or 3 things that must happen");
   need(N.endState, "plan.intent.endState missing \u2014 what students have finished and what is on the desk"); }
+// PREP LIST (Dec 21 2026): required from Unit 4 on, after a wrong "cut by" date. plan.prep = [[item, what to do, first needed], ...] or [] for none.
+// Items must be named in materials; anything in materials that sounds cut-up must be on the list. Printed at every build so it is compared with what Sean was told.
+if (L.plan.prep || Number(L.meta.unit) >= 4) { const P = L.plan.prep, mat = String(L.plan.materials || "").toLowerCase();
+  need(Array.isArray(P), "plan.prep missing \u2014 list what must be cut, signed or set out before class, or [] for nothing");
+  (Array.isArray(P) ? P : []).forEach((x, i) => { need(Array.isArray(x) && x.length === 3 && x.every(Boolean), `plan.prep ${i + 1}: needs [item, what to do, first needed]`);
+    need(mat.includes(String(x[0]).toLowerCase()), `plan.prep: "${x[0]}" is not in plan.materials`); });
+  (mat.match(/[a-z]+ (?:cards|slips|strips)/g) || []).forEach(m => need((P || []).some(x => String(x[0]).toLowerCase().includes(m)), `materials name "${m}" but plan.prep does not`)); }
 need(L.shape && L.shape.length, "shape of the day missing");
 // a test-marking deck (L.testDeck, Oct 16 2026) prints no worksheet: the test paper is the sheet
 const parts = L.testDeck ? [] : L.worksheet.parts; if (!L.testDeck) need(parts.length, "worksheet has no Parts");
@@ -48,3 +55,4 @@ if (CO.checkout && !L.testDeck && Number(L.meta.unit) >= (CO.checkout.fromUnit |
 }
 if (err.length) { console.error("LESSON CHECK FAILED:\n  " + err.join("\n  ")); process.exit(1); }
 console.log("lesson check ok:", parts.length, "Parts,", L.sequence.length, "sequence blocks");
+if (Array.isArray(L.plan.prep)) console.log("PREP (compare with what Sean was told):", L.plan.prep.length ? "\n  " + L.plan.prep.map(x => x.join(" \u00b7 ")).join("\n  ") : "nothing to cut or set out");
