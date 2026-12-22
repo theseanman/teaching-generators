@@ -209,9 +209,9 @@ function countdown(s) { if (!L.countdown) return; const h = CDH(), y = BOT - h; 
   s.addImage({ path: imgPath("icon-calendar.png"), x: 0.55, y: y + (h - 0.42) / 2, w: 0.42, h: 0.42 });
   T(s, L.countdown, 1.2, y, 8.2, h, { fontSize: MIN, bold: true, color: NAVY, valign: "middle" }); }
 R.shape = (sp, next) => { const s = pres.addSlide(); frame(s, sp.tag || "Shape of the day", (sp.head || "Today") + (sp.cont ? " (continued)" : ""), next);
-  const cd = sp.noCountdown ? 0 : CDH(), items = sp.slice, box = stack(items.map(it => needShape(it)), TOP, BOT - (cd ? cd + 0.08 : 0)); if (cd) countdown(s);
+  const cd = sp.noCountdown ? 0 : CDH(), items = sp.slice, box = stack(items.map(it => needShape(it)), TOP, BOT - (cd ? cd + 0.08 : 0), ...(sp.tight ? [0.03] : [])); if (cd) countdown(s);
   items.forEach((it, i) => { const { y, h } = box[i];
-    numDot(s, sp.from + i + 1, 0.45, y + (h - 0.54) / 2, 0.54);
+    { const d = Math.min(0.54, h - 0.04); numDot(s, sp.from + i + 1, 0.45, y + (h - d) / 2, d); }
     T(s, [{ text: it[0], options: { bold: true, color: NAVY } }, { text: `  (${it[1]})`, options: { color: GREY } }], 1.2, y, 8.3, h, { fontSize: MIN, valign: "middle" }); }); };
 
 R.section = (sp, next) => { const s = pres.addSlide(); s.background = { color: NAVY };
@@ -784,7 +784,10 @@ const LISTOF = { goals: sp => sp.items, warmup: sp => sp.prompts, rows: sp => sp
   vocab: sp => sp.words, routine: sp => sp.items, imagesteps: sp => sp.steps, imagebullets: sp => sp.bullets,
   wordlist: sp => L.texts[sp.text].words.slice(0, 10), speaking: sp => sp.frames };
 
-{ let at = 0; pack(L.shape, needShape, BOT - TOP - (CDH() ? CDH() + 0.08 : 0)).forEach((sl, i, a) => { const from = at; at += sl.length;
+// ONE-SLIDE SHAPE OF THE DAY (Sean, Dec 18 2026: "must fit on one slide"): from Unit 4 the list shrinks to fit instead of running on.
+const shapeOne = Number(M.unit) >= 4 ? oneSize("shape of the day", () => pack(L.shape, needShape, BOT - TOP - (CDH() ? CDH() + 0.08 : 0), 0.03).length === 1) : null;
+if (shapeOne) push("Shape of the day", n => withSize(shapeOne, () => R.shape({ slice: L.shape, from: 0, tight: true }, n)), undefined);
+else { let at = 0; pack(L.shape, needShape, BOT - TOP - (CDH() ? CDH() + 0.08 : 0)).forEach((sl, i, a) => { const from = at; at += sl.length;
   push("Shape of the day", n => R.shape({ slice: sl, from, cont: i > 0 }, n), i < a.length - 1 ? null : undefined); }); }
 
 function expand(sp) {

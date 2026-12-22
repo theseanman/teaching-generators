@@ -92,3 +92,9 @@ Two slides: (a) QR + "Block F or H, Lesson N" + goal (confidence 1–4) + questi
 The form link lives in `courses/ENG8.js` → `checkout.formUrl`; until it is set the QR is a placeholder and the build warns.
 `check_lesson.js` requires one check-out and no exit-ticket Part/slide for ENG8 Unit 4+ (quiz decks exempt).
 Each build writes `out/<ID>/checkout.json` (question, key, numbered activities with their types) for the weekly report.
+
+## Printed-sheet lessons and Kahoot (Dec 21 2026)
+`bash build_printed.sh lessons/<LESSON>.js [deck-version]` builds a deck for a lesson whose worksheet was already printed from another builder:
+set `printed: "printed/<LESSON>.pdf"` and copy the sheet's exact wording into `worksheet.parts`. Never put a PDF with student names in this repo.
+From Unit 4 the shape of the day always fits one slide (it shrinks). `python3 make_kahoot.py kahoot/<LESSON>.json <out.xlsx>` makes the vocabulary Kahoot.
+Until the check-out form link is set, builds stop on that one warning: run with `ALLOW_WARN=1`.
