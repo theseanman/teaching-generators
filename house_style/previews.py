@@ -7,7 +7,7 @@ PDF=glob.glob(f'{ODIR}/*_Worksheet_*.pdf')[0]; OUT=f'{ODIR}/ws'; os.makedirs(OUT
 DPI=200; K=DPI/72
 D=json.loads(os.popen(f"node -e \"console.log(JSON.stringify(require(require('path').resolve('{LESSON}')).worksheet))\"").read())
 man=json.load(open(f'{ODIR}/manifest.json'))
-runs=[r for r in blanks(PDF) if r['rect'][2]-r['rect'][0]>40]
+runs=[r for r in blanks(PDF) if r['rect'][2]-r['rect'][0]>40 and r['rect'][3]>48]   # skips the running Name line in the page header (rubric sheets)
 assert len(runs)==len(man),(len(runs),len(man))
 for m,r in zip(man,runs): m.update(r)
 doc=pymupdf.open(PDF)
