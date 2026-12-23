@@ -188,6 +188,12 @@ R.plan = (sp, next, part, steps, first, total) => { const s = pres.addSlide(); s
     // SCHWERPUNKT (standing order Oct 17 2026): teacher-only highlighted callout directly under the objective. Opt-in: plan.schwerpunkt
     if (P.schwerpunkt) { budget("plan schwerpunkt", P.schwerpunkt, 170); card(s, 0.3, 1.45 + dy, 9.4, 0.36, AMBER, AMBERL);
       T(s, [{ text: "Schwerpunkt = ", options: { bold: true, color: "B07A00" } }, { text: P.schwerpunkt, options: { bold: true, color: NAVY } }], 0.42, 1.47 + dy, 9.2, 0.32, { ref: true, fontSize: 9.5, valign: "middle" }); y = 1.87 + dy; } }
+  // MICROSOFT FORMS LINE (standing order Dec 22 2026): every plan that uses a form names it and says when, where (slide numbers) and
+  // how to read the answers. Built automatically from the check-out and any { type: "form" } slide.
+  if (part === 1 && FORMS.length) { const fh = 0.17 + 0.16 * FORMS.length + 0.05; card(s, 0.3, y - 0.02, 9.4, fh, TINT, TLINE);
+    const runs = []; FORMS.forEach(f => runs.push({ text: "Form: " + f.name + "  ", options: { bold: true, color: NAVY } }, { text: `\u00B7  When: ${f.when}  \u00B7  Where: QR code on slide${f.n > 1 ? "s" : ""} ${f.at + 1}${f.n > 1 ? "\u2013" + (f.at + f.n) : ""}`, options: { breakLine: true } }));
+    runs.push({ text: "Answers: ", options: { bold: true, color: NAVY } }, { text: "go to forms.cloud.microsoft, sign in with your SD38 login, open the form by name, then View responses." });
+    T(s, runs, 0.42, y - 0.01, 9.2, fh - 0.02, { ref: true, fontSize: 9, valign: "middle" }); y += fh + 0.05; }
   if (steps.length) {
     T(s, "TIMED SEQUENCE" + (part > 1 ? " (continued)" : "") + (P.timing ? "  \u00B7  " + P.timing : ""), 0.3, y, 9, 0.2, { ref: true, fontSize: 8.5, bold: true, color: GREY, charSpacing: 1 }); y += 0.24; }
   const rowH = part === 1 && !P.intent ? 0.56 : 0.50;
@@ -501,10 +507,10 @@ R.next = (sp, next) => { const s = pres.addSlide(); frame(s, "Next class", "Next
 // The QR is drawn as vector squares (crisp on the projector); no form link yet = a labelled placeholder and a build warning.
 const COK = CO.checkout || {};
 const coActs = sp => sp.activities || L.shape.map(it => it[0]).filter(t => !/check-out|agenda/i.test(t));
-function qr(s, x, y, d) {
+function qr(s, x, y, d, url = COK.formUrl) {
   card(s, x, y, d, d, WHITE, LINE);
-  if (!COK.formUrl) { T(s, "QR CODE\nform link not set yet", x, y, d, d, { ref: true, fontSize: 14, bold: true, color: GREY, align: "center", valign: "middle" }); return; }
-  const q = require("qrcode").create(COK.formUrl, { errorCorrectionLevel: "M" }).modules, n = q.size, m = (d - 0.16) / (n + 2), x0 = x + 0.08 + m, y0 = y + 0.08 + m;
+  if (!url) { T(s, "QR CODE\nform link not set yet", x, y, d, d, { ref: true, fontSize: 14, bold: true, color: GREY, align: "center", valign: "middle" }); return; }
+  const q = require("qrcode").create(url, { errorCorrectionLevel: "M" }).modules, n = q.size, m = (d - 0.16) / (n + 2), x0 = x + 0.08 + m, y0 = y + 0.08 + m;
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { if (!q.get(r, c) || (c > 0 && q.get(r, c - 1))) continue;
     let e = c; while (e + 1 < n && q.get(r, e + 1)) e++;   // one rectangle per run of dark modules
     s.addShape(pres.shapes.RECTANGLE, { x: x0 + c * m, y: y0 + r * m, w: (e - c + 1) * m + 0.002, h: m + 0.002, fill: { color: "000000" }, line: { color: "000000", width: 0 } }); } }
@@ -533,7 +539,13 @@ const coActsFit = acts => { const cols = acts.length > 4 ? 2 : 1, cw = cols === 
   let worst = 0; for (let c = 0; c < cols; c++) { const sl = acts.slice(c * per, c * per + per);
     worst = Math.max(worst, sl.reduce((a, t) => a + needText(t, cw - 0.9), 0) + 0.1 * MIN / BASE * (sl.length - 1)); }
   return worst <= BOT - TOP - coEnjoyH() - 0.12; };
-const CHECKOUTS = [];
+const CHECKOUTS = [], FORMS = [];
+// FORM (Dec 22 2026): any other Microsoft Form on one slide. { type: "form", label, tag, head, formName, formUrl, when, lines: [2-3] }
+R.form = (sp, next) => { const s = pres.addSlide(); frame(s, sp.tag, sp.head, next); const d = 2.6; qr(s, 0.4, TOP, d, sp.formUrl);
+  T(s, "Scan, sign in, answer", 0.4, TOP + d + 0.08, d, BOT - TOP - d - 0.08, { fontSize: MIN, bold: true, color: ACC, align: "center" });
+  const box = stack(sp.lines.map(t => textH(t, 5.35, MIN) + 0.14), TOP, BOT, 0.12);
+  sp.lines.forEach((t, i) => { const { y, h } = box[i]; fits("form line", t, 5.35, h - 0.06); card(s, 3.2, y, 6.4, h, PALE, LINE); numDot(s, i + 1, 3.36, y + (h - 0.54) / 2);
+    T(s, t, 4.1, y, 5.35, h, { fontSize: MIN, valign: "middle", color: NAVY }); }); };
 
 // ---------- two-level additions (ELL 1/2): warm-up drills, full texts, split-screen texts ----------
 // drill row: question with its blank, or the blank filled in blue once revealed
@@ -766,7 +778,7 @@ const push = (label, draw, next) => slides.push({ label, draw, next });
     else if (lay.per.some(p => p.S < 20)) notes.push(`Warm-up Part ${sp.part} side by side at ` + lay.per.map((p, i) => `${sp.lvls[i].lvl} ${p.S} pt`).join(", ") + ".");
   });
   if (notes.length) { L.plan.watch = "SLIDE NOTE: " + notes.join(" ") + " " + (L.plan.watch || ""); console.log("  warm-up sizes: " + notes.join(" ")); } }
-const P = L.plan, st = P.steps, P1 = (P.schwerpunkt ? 6 : 7) - (P.intent ? 2 : 0), pages = [st.slice(0, P1)]; for (let i = P1; i < st.length; i += 6) pages.push(st.slice(i, i + 6));
+const P = L.plan, st = P.steps, HASFORM = Number(M.unit) >= 4 && L.sequence.some(x => x.type === "checkout" || x.type === "form"), P1 = (P.schwerpunkt ? 6 : 7) - (P.intent ? 2 : 0) - (HASFORM ? 1 : 0), pages = [st.slice(0, P1)]; for (let i = P1; i < st.length; i += 6) pages.push(st.slice(i, i + 6));
 if (pages.length === 1 || pages[pages.length - 1].length > 5) pages.push([]);
 let first = 0; pages.forEach((pg, k) => { const f = first; push("Lesson plan", () => R.plan({}, null, k + 1, pg, f, pages.length), null); first += pg.length; });
 
@@ -793,7 +805,8 @@ else { let at = 0; pack(L.shape, needShape, BOT - TOP - (CDH() ? CDH() + 0.08 : 
 function expand(sp) {
   if (sp.type === "routines") return (CO.routines || []).forEach(expand);
   const lab = sp.label || ({ title: "Today\u2019s lesson", goals: "Today\u2019s goals", handout: "Hand out the worksheet", vocab: "Key vocabulary", match: "Match the word" }[sp.type]);
-  if (sp.type === "checkout") { const acts = coActs(sp);
+  if (sp.type === "form") { FORMS.push({ name: sp.formName, when: sp.when, at: slides.length, n: 1 }); return push(lab, n => R.form(sp, n)); }
+  if (sp.type === "checkout") { const acts = coActs(sp); FORMS.push({ name: COK.formName, when: sp.when || "last few minutes of class", at: slides.length, n: 2 });
     if (!COK.formUrl) WARN.push("check-out: no form link in courses/" + CO.code + ".js (checkout.formUrl) \u2014 the QR is a placeholder");
     CHECKOUTS.push({ unit: M.unit, lesson: M.lesson, title: M.title, canDo: sp.canDo || OBJ, question: sp.question, answer: sp.answer, accept: sp.accept || [],
       activities: acts.map((t, i) => ({ n: i + 1, title: t, type: ((L.shape.find(it => it[0] === t) || [])[1]) || "" })) });

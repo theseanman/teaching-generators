@@ -23,5 +23,5 @@ module.exports = {
       title: "What makes this a good help slip",
       bullets: ["It says exactly where: Part D, question 2.", "It asks a real question in words \u2014 not just \u201CI don\u2019t get it.\u201D", "Mina kept working while she waited.", "Asking for help is not a problem. It is how writers get better."] } ],
   // Phone check-out trial (Sean, Dec 21 2026: "let’s give it a try"); same Microsoft Form set-up as ENG8, one form per course.
-  checkout: { fromUnit: 4, formUrl: "https://forms.cloud.microsoft/r/9S1CnBcZv3", blocks: "C or G" }
+  checkout: { fromUnit: 4, formName: "ELL 3 Check-out", formUrl: "https://forms.cloud.microsoft/r/9S1CnBcZv3", blocks: "C or G" }
 };
