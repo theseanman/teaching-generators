@@ -159,7 +159,7 @@ if (!D.helpLine) body.push(P([], { spacing: { after: 0 } })); // the help line a
 // NAME ON EVERY COLLECTED PAGE (standing order Nov 6 2026, every course): Sean photo-marks stapled packets and cannot match a back page to
 // its front when only page 1 carries a name. A worksheet with a collected, marked Part (D.rubric) therefore prints "Name: ____" in the
 // running header of every page after the first (page 1 already has the Name/Date line in the body). It shares the one-line header, so it
-// takes no writing space. Worksheets with no rubric are not collected for marks and keep the plain header.
+// takes no writing space. worksheet.collected = true asks for the same Name header on a sheet that is read for comments but carries no rubric (Dec 22 2026). Worksheets with no rubric are not collected for marks and keep the plain header.
 const HDR_LABEL = `${LABEL} \u00B7 Unit ${D.unit} \u00B7 Lesson ${D.lesson} Worksheet  \u00B7  Room ${COURSE.room}`;
 const plainHeader = () => new Header({ children: [P([R(HDR_LABEL, { size: 18, color: GREY })], { alignment: AlignmentType.RIGHT })] });
 const nameHeader = () => new Header({ children: [P([R("Name: ", { bold: true, size: 20 }), R("\t", { size: 20 }), R("\t" + HDR_LABEL, { size: 18, color: GREY })],
@@ -167,9 +167,9 @@ const nameHeader = () => new Header({ children: [P([R("Name: ", { bold: true, si
 const pageFooter = () => new Footer({ children: [P([R("Page ", { size: 18, color: GREY }), new TextRun({ children: [PageNumber.CURRENT], size: 18, color: GREY, font: FONT })], { alignment: AlignmentType.CENTER })] });
 const doc = new Document({
   styles: { default: { document: { run: { font: FONT, size: SZ } } } },
-  sections: [{ properties: { titlePage: !!D.rubric, page: { size: { width: 12240, height: 15840 }, margin: { top: 1000, bottom: 900, left: 1080, right: 1080, header: 500, footer: 450 } } },
-    headers: D.rubric ? { default: nameHeader(), first: plainHeader() } : { default: plainHeader() },
-    footers: D.rubric ? { default: pageFooter(), first: pageFooter() } : { default: pageFooter() },
+  sections: [{ properties: { titlePage: !!(D.rubric || D.collected), page: { size: { width: 12240, height: 15840 }, margin: { top: 1000, bottom: 900, left: 1080, right: 1080, header: 500, footer: 450 } } },
+    headers: (D.rubric || D.collected) ? { default: nameHeader(), first: plainHeader() } : { default: plainHeader() },
+    footers: (D.rubric || D.collected) ? { default: pageFooter(), first: pageFooter() } : { default: pageFooter() },
     children: body }] });
 Packer.toBuffer(doc).then(b => { fs.writeFileSync(`${out}/${THEME.fileName(COURSE, M, "Worksheet", VER)}${D.suffix ? "_" + D.suffix : ""}.docx`, b);
   fs.writeFileSync(`${out}/manifest${D.suffix ? "_" + D.suffix : ""}.json`, JSON.stringify(manifest)); console.log("ok", manifest.length); });

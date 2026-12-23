@@ -1,0 +1,53 @@
+// ELL3 U4 L04 (Class 4) — The Connecting Sentence. Tue Jan 12 (G, 80 min) and Wed Jan 13 (C, 66 min) 2027. Fitted to 66. Outline approved by Sean Dec 22 2026.
+// Part D (body paragraph 1) is COLLECTED FOR COMMENTS, no mark. CURRICULUM: RSS ELL 3 W5 sentences with because · W9 transition words.
+// Build: ALLOW_WARN=1 bash build.sh lessons/ELL3_U04_L04.js v1 v1
+const C = require("./u04_common.js");
+module.exports = {
+ course: "ELL3", countdown: "Essay for marks in three classes",
+ meta: { unit: 4, unitTitle: "The Why Files", lesson: 4, title: "The Connecting Sentence", subtitle: "A fact cannot explain itself. You explain it.", month: "January" },
+ banner: { obj: "Write body paragraph 1 with a fact and a connecting sentence.", std: "W5 complex sentences  ·  W9 transition words  ·  W6 body paragraphs", lit: ["COM", "TH"] },
+ plan: {
+  intent: { goal: "Everyone learns to say what a fact shows, because most essays leave that sentence out.", keySteps: ["Everyone can finish “This means that…” about a fact.", "Everyone plans point, fact and connecting sentence.", "Everyone hands in body paragraph 1."],
+   endState: "Every student has one full body paragraph with a connecting sentence. On my desk: all worksheets, to read for comments." },
+  objective: "Students practise the sentence that links a fact to the thesis, then plan and write the first body paragraph of their own essay.", outcomes: "W5 · W6 · W9",
+  schwerpunkt: "every student writes ONE sentence that says what their fact shows. Won in Part C, before the paragraph is written.", schwerStep: 3,
+  prep: [["fact cards", "set them out by number", "Tue Jan 12, Block G"]],
+  materials: "Deck · Kahoot open in a second tab · Class 4 worksheet, one each · fact cards · Class 3 worksheets to hand back · stamp · timer.", timing: "66 minutes. Block G has 80: give Part D the extra 14.",
+  steps: [C.kahootStep(6, "connect, prove and therefore"),
+   ["7", "So What?", "Partner game. A reads a fact. B says “So what?” A must answer with “This means that…” Four facts, then swap. English only."],
+   ["8", "Mini-lesson and Part A", "Hand back Class 3 sheets. Show the paragraph with the sentence missing, then with it. Part A: do number 1 together, 2 to 4 alone, then show one good answer for each."],
+   ["9", "Parts B and C — plan", "★ Schwerpunkt. Part B is quick: label the three jobs. Then Part C: point, fact, connecting sentence. Read EVERY connecting sentence before that student starts to write. Stamp the folder cover."],
+   ["27", "Part D — body paragraph 1", "Independent and quiet, in pen. Five or six sentences. Start with First. Early finishers read it to themselves and add one because."],
+   ["9", "Check, check-out and agendas", "Part E tick boxes, check-out on phones. Collect every worksheet: you comment on Part D."]],
+  diff: "Support: give the frame “This means that ______, so ______.” Extension: write the connecting sentence twice, with two different transitions, and keep the better one.",
+  assess: "Formative read, comments only, no mark. Photograph page 3 of each sheet. Comment on ONE thing: does a sentence say what the fact shows? Hand back in Class 5.",
+  homework: "None. No stamp? Finish Part C at the start of Class 5.",
+  watch: "A connecting sentence that repeats the fact in new words. A second fact where the explanation should be. “This shows that my thesis is right” with no reason. If time runs short, cut So What? to two facts." },
+ shape: [["Kahoot", "vocabulary game"], ["So What?", "partner game"], ["The connecting sentence", "mini-lesson"], ["Plan it", "worksheet"], ["Body paragraph 1", "independent writing"], ["Check-out", "on your phone"]],
+ sequence: [C.kahoot(),
+  C.vocab([["connect", "to join two things"], ["prove", "to show that something is true"], ["therefore", "for that reason"], ["as a result", "because of this"], ["detail", "one small, exact piece of information"], ["explain", "to make something clear"], ["repeat", "to say the same thing again"], ["indent", "to start the first line a little to the right"]]),
+  { type: "title", label: "Today’s lesson" }, C.goals(["Say what a fact shows.", "Plan a point, a fact and a connecting sentence.", "Write body paragraph 1."]),
+  { type: "speaking", label: "So What?", head: "So What?", icon: "icon-friends.png", big: "Fact. So what? This means that…", englishOnly: true, prompt: "Partner A reads a fact. Partner B asks, “So what?” Partner A explains.", frames: ["A: My phone was at 2 percent.", "B: So what?", "A: This means that I could not call home."] },
+  C.rows("So What? the facts", "So What? · four facts", "Read it. Explain it.", [["1", "The movie starts at 7:00. It is 6:55."], ["2", "She has practised every day for a year."], ["3", "Everyone in the class got the same question wrong."], ["4", "The shoes were $200. Today they are $40."]]),
+  C.rows("What is missing?", "Mini-lesson", "Something is missing", [["Point", "First, everyone goes to lunch at the same time."], ["Fact", "The bell sends every class out at 11:40."], ["?", "The reader asks: so what?"]]),
+  C.rows("The connecting sentence", "Mini-lesson", "Add the connecting sentence", [["Point", "First, everyone goes to lunch at the same time."], ["Fact", "The bell sends every class out at 11:40."], ["Connect", "This means that hundreds of students reach one counter together."]], "icon-pen.png"),
+  C.rows("Ways to start it", "Mini-lesson", "Ways to start the sentence", [["This means that", "… nobody can be served quickly."], ["As a result,", "… the line reaches the door."], ["Therefore,", "… some students give up and buy chips."], ["Because of this,", "… lunch feels very short."]]),
+  { type: "handout", label: "Your worksheet", note: "Keep your Class 3 notes beside you.", foot: "Mr. Reid collects this sheet and writes comments. It is not marked." },
+  { type: "walk", part: "A" }, { type: "reveals", part: "A", good: true }, { type: "walk", part: "B" }, { type: "reveals", part: "B" }, { type: "walk", part: "C" },
+  C.rows("Example plan", "Part C · example", "A finished plan", [["My point", "Everyone goes to lunch at the same time."], ["My fact", "The bell sends every class out at 11:40."], ["Connect", "This means that hundreds of students reach one counter together."]]),
+  { type: "text", text: "para", label: "Example paragraph", budget: 420 },
+  { type: "walk", part: "D" }, { type: "walk", part: "E" },
+  { type: "checkout", label: "Check-out", canDo: "I can explain what my fact shows.", question: "Fact: “The store closes at 9:00. It is 8:58.” Write a connecting sentence that starts with This means that.",
+   answer: "Any sentence that says what the fact shows, for example: This means that we do not have time to shop.", accept: ["This means that we are too late.", "This means that we only have two minutes.", "This means that we have to hurry.", "This means that the store is almost closed."], activities: ["Kahoot", "So What?", "The connecting sentence", "Plan it", "Body paragraph 1"] },
+  C.next("Next class: Body Paragraphs 2 and 3", [["Kahoot", "vocabulary game"], ["Stand up if it supports", "class game"], ["Transitions", "mini-lesson"], ["Body paragraphs 2 and 3", "independent writing"]]),
+  C.agenda([["Countdown", "Essay for marks in three classes."], ["Hand in", "Your worksheet and your fact card."], ["Block G", "Next class: Thursday, January 14."], ["Block C", "Next class: Friday, January 15."]])],
+ texts: { para: { title: "Body paragraph 1: the lunch line", unit: "sentence", lines: ["First, everyone goes to lunch at the same time.", "The bell sends every class out at 11:40.", "This means that hundreds of students reach one counter together.", "The first ten students get food quickly, but the line behind them keeps growing.", "As a result, students at the back wait fifteen minutes for a sandwich."] } },
+ worksheet: { collected: true, objective: "Write a sentence that says what a fact shows, then write body paragraph 1 of your essay.", outcomes: "W5 complex sentences  •  W6 body paragraphs  •  W9 transition words",
+  parts: [
+   C.lines("A", "So what?", "Read the fact. Write the sentence that says what it shows.", ["Fact: The bell sends every class to lunch at 11:40.", "This means that hundreds of students reach one counter together."],
+    [{ text: "Fact: The bus comes once every thirty minutes.", reveal: "This means that if you miss it, you are half an hour late." }, { text: "Fact: Our phones were in our bags all morning.", reveal: "As a result, we talked to each other more." }, { text: "Fact: The test had forty questions and we had thirty minutes.", reveal: "Therefore, we had less than one minute for each question." }], "Do not repeat the fact. Say what it causes or what it proves."),
+   { id: "B", title: "Name the job", kind: "lines", lines: 1, instr: "Write point, fact or connecting sentence.", example: { text: "“Second, the lunch room is too small.”", ans: "point" }, items: [{ text: "“It has 120 seats for 900 students.”", ans: "fact" }, { text: "“Because of this, most students have to eat in the hallway.”", ans: "connecting sentence" }, { text: "“Third, there is only one place to pay.”", ans: "point" }], how: "A point is an idea. A fact can be checked. A connecting sentence explains." },
+   C.lines("C", "Plan body paragraph 1", "This is your checkpoint. Show Mr. Reid before you write Part D.", ["My point", "Everyone goes to lunch at the same time."], ["My point (one reason from my thesis):", "My fact, in my own words:", "My connecting sentence:"], "Use your Class 3 notes. Read your connecting sentence and ask: so what?"),
+   C.open("D", "Body paragraph 1", "Write five or six sentences. Indent the first line. Start with First.", 13, ["Your point, starting with First", "Your fact, in your own words", "Your connecting sentence", "One or two more sentences that explain"], "Write in pen. Cross out with one line.", { newPage: true }),
+   C.check("E", ["My point is one reason from my thesis.", "I used a fact from my card.", "The fact is in my own words.", "My connecting sentence says what the fact shows.", "I indented the first line.", "Mr. Reid has seen my plan."])] }
+};

@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 LESSON=$1; WSV=${2:-v1}; DV=${3:-v1}
-ID=$(basename "$LESSON" .js); OUT=out/$ID; SOFF=/root/.claude/skills/synced/f31fe2fb-812f-4c33-954d-65d47eaac3c9_06ba07ab-6e97-43e9-a823-650b9ff9836f/docx/scripts/office/soffice.py
+ID=$(basename "$LESSON" .js); OUT=out/$ID; SOFF=/mnt/skills/public/docx/scripts/office/soffice.py
 rm -rf "$OUT"; mkdir -p "$OUT"
 node -e "require('./$LESSON')"
 node check_lesson.js "$LESSON"
@@ -18,4 +18,4 @@ if [ "$(node -e "console.log(!!require('./$LESSON').goodCopy)")" = "true" ]; the
 fi
 python3 pages_two.py "$LESSON" "$OUT"
 node render_deck.js "$LESSON" "$OUT" "$DV"
-python3 /root/.claude/skills/synced/f31fe2fb-812f-4c33-954d-65d47eaac3c9_06ba07ab-6e97-43e9-a823-650b9ff9836f/pptx/scripts/office/validate.py "$OUT"/*_Deck_*.pptx | tail -1
+python3 /mnt/skills/public/pptx/scripts/office/validate.py "$OUT"/*_Deck_*.pptx | tail -1

@@ -1,0 +1,62 @@
+// ELL3 U4 L03 (Class 3) — The Model. Fri Jan 8 (G) and Mon Jan 11 (C) 2027, 80 min. Unit outline approved by Sean Dec 18 and Dec 22 2026.
+// THE WORKSHEET WAS PRINTED Dec 18 2026: printed/ELL3_U04_L03.pdf (rebuilt from the same source, four pages). Do not reword a Part without reprinting.
+// CURRICULUM: RSS ELL 3 W6 introduction, body, conclusion · W7 thesis · W9 transitions. Printed Part E is answered on the phone check-out.
+// Build: ALLOW_WARN=1 bash build_printed.sh lessons/ELL3_U04_L03.js v1
+const C = require("./u04_common.js");
+const P = ["You open your phone to watch one short video. Forty minutes later, you are still there. This does not happen because you are lazy. It is hard to stop scrolling because the apps are designed to take away every reason to stop.",
+ "First, the feed never ends. A book has chapters and a TV show has episodes, and each ending is a natural place to stop. An endless feed takes those stopping points away. This means that you never reach a moment when you can say, “I am finished.”",
+ "Second, continuing takes almost no effort. The next video is already loaded, and one small swipe starts it. On some apps it even starts by itself. As a result, stopping takes a decision, but continuing takes nothing at all.",
+ "Short videos can also be useful. Many people watch them to learn a recipe, a dance or a few words of a new language, and some creators earn a living by making them.",
+ "Third, you never know what is coming next. Most videos are only okay, but once in a while one is very funny or surprising. Because the reward is unpredictable, you keep checking for the next good one, in the same way that a person keeps playing a slot machine.",
+ "In short, scrolling is hard to stop for a reason. There is no ending, no effort and always the chance of something better. This is why researchers suggest setting a timer before you start: it puts back the stopping point that the design took away."];
+module.exports = {
+ course: "ELL3", printed: "printed/ELL3_U04_L03.pdf",
+ meta: { unit: 4, unitTitle: "The Why Files", lesson: 3, title: "The Model", subtitle: "What job does each paragraph do?", month: "January" },
+ banner: { obj: "Map a model essay, then choose facts that support your own thesis.", std: "W6 introduction, body, conclusion  ·  W7 thesis statement  ·  W9 transition words", lit: ["COM", "TH"] },
+ plan: {
+  intent: { goal: "Students see the shape of the essay they will write, and choose facts that prove their thesis.",
+   keySteps: ["Everyone finds the thesis and the paragraph that does not belong.", "Everyone can say the difference between supports and only relates.", "Everyone leaves with three facts that support their thesis."],
+   endState: "Every student has three supporting facts in their own words, and one fact they decided NOT to use. On my desk: all worksheets. Fact cards back in the box." },
+  objective: "Students read a model expository essay, name the job of each paragraph, find the one that does not support the thesis, then sort the facts on their own card.", outcomes: "W6 · W7 · W9",
+  schwerpunkt: "every student chooses three facts that SUPPORT the thesis, not facts that are only about the topic. Won in Part C.", schwerStep: 4,
+  prep: [["fact cards", "set them out by number, two of each; no cutting. Add cards for students who wrote their own question", "Fri Jan 8, Block G"]],
+  materials: "Deck · Kahoot open in a second tab · Class 3 worksheet (printed), one each · fact cards · stamp · timer.", timing: "80 minutes",
+  steps: [["6", "Kahoot — today’s words", "Launch before the bell. Eight questions, 20 seconds each. Phones away, face down, until the check-out. Show the vocabulary slide and lock in support, relate and unpredictable."],
+   ["7", "Stop or keep going?", "Partner talk. Each pair answers three questions about their own scrolling. English only. Do not collect screen times; anyone may pass."],
+   ["12", "Read the model", "Hand out the worksheet. Read the essay aloud, one paragraph each. After each paragraph ask one question: what job did that paragraph do?"],
+   ["18", "Parts A and B — map the essay", "Part A in pairs, 4 minutes, then reveal. Part B alone, 10 minutes, then reveal. Stay on number 3: paragraph 4 is true and on topic, but it does not say why scrolling is hard to stop."],
+   ["25", "Part C — my evidence notes", "★ Schwerpunkt. Hand out fact cards. Students copy their thesis, choose three supporting facts and one that only relates. Ask each student the same question: how does this fact prove your thesis? Stamp the folder cover."],
+   ["6", "Partner check", "Partners swap and read the thesis and the three facts. Any fact that does not answer the why question gets a question mark, and the writer changes it."],
+   ["6", "Check, check-out and agendas", "Part D tick boxes. Leave Part E blank: it is on the phone check-out. Collect worksheets and fact cards."]],
+  diff: "Support: read the fact card aloud with the student and let them point to the facts first, then write. Extension: put the three facts in the best order and say why.",
+  assess: "Formative; stamped, not marked. Look for a student whose three facts are all about the topic and none answers why. That student needs a minute with you at the start of Class 4.",
+  homework: "None. A student with no stamp finishes the notes at the start of Class 4.",
+  watch: "Students copying a fact word for word: ask them to turn the card over and say it first. Students who think paragraph 4 belongs because it is true. If time runs short, skip the partner check, not Part C." },
+ shape: [["Kahoot", "vocabulary game"], ["Stop or keep going?", "partner talk"], ["Read the model", "reading together"], ["Map the essay", "worksheet"], ["My evidence notes", "fact cards"], ["Partner check", "pairs"], ["Check-out", "on your phone"]],
+ sequence: [C.kahoot(),
+  C.vocab([["support", "to help prove an idea"], ["relate", "to be about the same topic"], ["feed", "the list of posts or videos in an app"], ["effort", "the energy you use to do something"], ["decision", "a choice you make"], ["reward", "something good you get"], ["unpredictable", "impossible to know before it happens"], ["design", "to plan how something works"]]),
+  { type: "title", label: "Today’s lesson" }, C.goals(["Name the job of each paragraph.", "Find the paragraph that does not belong.", "Choose three facts that support your thesis."]),
+  { type: "speaking", label: "Stop or keep going?", head: "Stop or keep going?", icon: "icon-friends.png", big: "Talk to a partner.", englishOnly: true, prompt: "You open your phone for one short video. What happens next?", frames: ["I usually stop when ______.", "It is hard to stop because ______.", "One thing that helps me stop is ______."] },
+  { type: "handout", label: "Your worksheet", note: "Name on every page. Page 1 is the model essay.", foot: "Leave Part E blank. You will answer it on your phone at the end." },
+  { type: "text", text: "model", label: "The model essay", continues: "The model continues", budget: 330 },
+  { type: "walk", part: "A" }, { type: "reveals", part: "A" }, { type: "walk", part: "B" }, { type: "reveals", part: "B" },
+  C.rows("Supports or only relates?", "The big idea", "Supports, or only relates?", [["Thesis", "It is hard to stop because apps take away every reason to stop."], ["Supports", "One small swipe starts the next video."], ["Only relates", "Many people learn recipes from short videos."], ["The test", "Does this fact help answer WHY?"]], "icon-read.png"),
+  { type: "walk", part: "C" },
+  C.rows("Say it in your own words", "Part C · how to do it", "In your own words", [["1", "Read one fact on your card."], ["2", "Turn the card over."], ["3", "Say the fact to yourself."], ["4", "Write what you said."]], "icon-pen.png"),
+  C.rows("Partner check", "Partner check", "Check your partner’s facts", [["Read", "Your partner’s thesis and three facts."], ["Ask", "Does each fact help answer WHY?"], ["Not sure?", "Put a small question mark beside it."], ["Then", "The writer changes or explains the fact."]], "icon-friends.png"),
+  { type: "walk", part: "D" },
+  { type: "checkout", label: "Check-out", canDo: "I can choose facts that support my thesis.", question: "What is the difference between a fact that supports a thesis and a fact that only relates to the topic?",
+   answer: "A supporting fact helps prove the thesis (it helps answer why). A fact that only relates is about the same topic but does not prove it.", accept: ["a supporting fact proves the thesis", "it helps answer why", "a related fact is only about the topic", "a related fact does not prove it"], activities: ["Kahoot", "Stop or keep going?", "Read the model", "Map the essay", "My evidence notes", "Partner check"] },
+  C.next("Next class: The Connecting Sentence", [["Kahoot", "vocabulary game"], ["So What?", "partner game"], ["The connecting sentence", "mini-lesson"], ["Body paragraph 1", "independent writing"]]),
+  C.agenda([["Hand in", "Your worksheet and your fact card."], ["Block G", "Next class: Tuesday, January 12."], ["Block C", "Next class: Wednesday, January 13."], ["Bring", "Your duotang."]])],
+ texts: { model: { title: "Why You Can’t Stop Scrolling", lines: P, unit: "paragraph" } },
+ worksheet: { objective: "Map a model essay, then sort your own facts.", outcomes: "W6 · W7 · W9", parts: [
+  { id: "A", title: "Map the essay", kind: "lines", instr: "Write the job of each paragraph: introduction, body point, conclusion, or does not belong.", example: { text: "Paragraph 1", ans: "introduction (it ends with the thesis)" },
+    items: [["Paragraph 2", "body point"], ["Paragraph 3", "body point"], ["Paragraph 4", "does not belong"], ["Paragraph 5", "body point"], ["Paragraph 6", "conclusion"]].map(x => ({ text: x[0], ans: x[1] })), how: "Look at the first words of each paragraph: First, Second, Third, In short." },
+  { id: "B", title: "Thesis and support", kind: "lines", instr: "Answer in full sentences. Give the paragraph number when you copy a line.", example: { text: "What question does the essay answer?", ans: "It answers the question “Why is it so hard to stop scrolling?”" },
+    items: [["Copy the thesis sentence.", "It is hard to stop scrolling because the apps are designed to take away every reason to stop."], ["In your own words, what are the three body points?", "The feed never ends, it is easy to continue, and you never know what is next."],
+     ["Which paragraph does NOT support the thesis? How do you know?", "Paragraph 4. It says videos are useful, not why it is hard to stop."], ["Copy one phrase that explains what a fact shows.", "“This means that” (paragraph 2)."],
+     ["How does the conclusion go back to the thesis?", "It says the reasons again in new words."]].map(x => ({ text: x[0], ans: x[1] })), how: "Go back to the essay for every answer." },
+  { id: "C", title: "My evidence notes", kind: "open", items: [{ text: "My thesis" }, { text: "Three facts that support it, in my own words" }, { text: "One fact that does NOT support it, and why" }], instr: "This is your checkpoint for today. Use your fact card.", how: "For each fact, ask: does this help answer why?" },
+  { id: "D", title: "Check your work", kind: "check", instr: "Tick each box when it is true.", checks: ["I named a job for every paragraph.", "I copied the thesis of the model.", "I found the paragraph that does not belong.", "My three facts support my thesis.", "My facts are in my own words.", "Mr. Reid has seen my evidence notes."], how: "Fix anything you cannot tick. Leave Part E blank." }] }
+};

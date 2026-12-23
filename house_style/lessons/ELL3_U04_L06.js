@@ -1,0 +1,51 @@
+// ELL3 U4 L06 (Class 6) — Introduction and Conclusion, full draft. Mon Jan 18 (G) and Tue Jan 19 (C) 2027, 80 min. Outline approved by Sean Dec 22 2026.
+// The essay rubric prints on the back so students see it BEFORE the marked essay (Sean, Nov 30: "they should know the rubric").
+// CURRICULUM: RSS ELL 3 W6 · W7. Build: ALLOW_WARN=1 bash build.sh lessons/ELL3_U04_L06.js v1 v1
+const C = require("./u04_common.js");
+module.exports = {
+ course: "ELL3", countdown: "Essay for marks next class",
+ meta: { unit: 4, unitTitle: "The Why Files", lesson: 6, title: "Introduction and Conclusion", subtitle: "Open the door. Then close it.", month: "January" },
+ banner: { obj: "Write your introduction and conclusion, and put your full draft together.", std: "W6 introduction, body, conclusion  ·  W7 thesis statement in the introduction", lit: ["COM", "TH", "PS"] },
+ plan: {
+  intent: { goal: "Everyone leaves with a complete draft, because next class they write it for marks.", keySteps: ["Everyone writes an introduction that ends with the thesis.", "Everyone writes a conclusion in new words.", "Everyone hears the whole draft once and makes two changes."],
+   endState: "Every student has five paragraphs, numbered 1 to 5, in the duotang, with two changes written on them. Everyone has read the rubric." },
+  objective: "Students write an introduction with a hook and thesis and a conclusion that goes back to it, then put all five paragraphs together and revise.", outcomes: "W6 · W7",
+  schwerpunkt: "every student has a COMPLETE five-paragraph draft before the bell. Won when the pages are numbered 1 to 5.", schwerStep: 4, prep: [],
+  materials: "Deck · Kahoot open in a second tab · Class 6 worksheet with the rubric on the back page, one each · students’ Class 4 and Class 5 sheets · stamp · timer.", timing: "80 minutes",
+  steps: [C.kahootStep(6, "hook, background and restate"),
+   ["10", "Which hook? (Part A)", "Read the three hooks for one topic. Students label them alone, then reveal. Ask: which one makes YOU want to read on?"],
+   ["18", "Part B — my introduction", "Show the model introduction in three parts: hook, background, thesis. Students write theirs. The thesis goes LAST. Read each thesis as you circulate."],
+   ["15", "Part C — my conclusion", "Show the two jobs: say the thesis in NEW words, then leave the reader with one idea. No new facts."],
+   ["14", "Put the draft together (Part D)", "★ Schwerpunkt. Students lay out all three sheets and number the paragraphs 1 to 5. Then they read the whole draft quietly to a partner. Two changes each, written on the draft. Stamp the folder cover."],
+   ["8", "How the essay is marked", "Turn to the back page. Read the Meeting line for each of the four rows. Students put a star beside the row they want to work on."],
+   ["9", "Check, check-out and agendas", "Part E tick boxes, check-out on phones. Everything stays in the duotang for next class."]],
+  diff: "Support: use the frames on the example slides. A student missing a body paragraph writes that first, then a two-sentence conclusion. Extension: write a second hook and choose the better one.",
+  assess: "Formative; stamped, not marked. Write down the name of any student without five paragraphs: they start with that paragraph next class.",
+  homework: "No stamp? Finish your draft. Next class you write the essay for marks and start right away.",
+  watch: "A thesis in the first sentence with no hook, or missing from the introduction. “In this essay I will…” A conclusion that copies the thesis. New facts in the conclusion. If time runs short, cut the partner reading to the introduction only." },
+ shape: [["Kahoot", "vocabulary game"], ["Which hook?", "worksheet"], ["My introduction", "independent writing"], ["My conclusion", "independent writing"], ["Put the draft together", "partner reading"], ["How the essay is marked", "rubric"], ["Check-out", "on your phone"]],
+ sequence: [C.kahoot(),
+  C.vocab([["hook", "a first sentence that makes people read on"], ["background", "what the reader needs to know first"], ["restate", "to say again in new words"], ["conclusion", "the last paragraph"], ["draft", "writing that you can still change"], ["complete", "with nothing missing"], ["curious", "wanting to know more"], ["revise", "to make your writing better"]]),
+  { type: "title", label: "Today’s lesson" }, C.goals(["Write an introduction that ends with your thesis.", "Write a conclusion in new words.", "Finish a full draft."]),
+  { type: "handout", label: "Your worksheet", note: "Take out your Class 4 and Class 5 sheets too.", foot: "The rubric is on the last page." },
+  { type: "walk", part: "A" }, { type: "reveals", part: "A" },
+  C.rows("The introduction", "Mini-lesson", "Three parts, in this order", [["Hook", "You have forty minutes for lunch. You spend fifteen of them in a line."], ["Background", "Our school has one cafeteria for every student."], ["Thesis", "The lunch line is slow because everyone arrives at the same time."]]),
+  { type: "walk", part: "B" },
+  C.rows("The conclusion", "Mini-lesson", "Two jobs", [["Restate", "In short, the line is long because one bell sends everyone to one counter."], ["Leave an idea", "Two lunch times would give every student a hot meal and time to eat it."], ["Do not", "Add a new fact, or copy your thesis."]]),
+  { type: "walk", part: "C" }, { type: "walk", part: "D", withExample: true },
+  { type: "speaking", label: "Read it aloud", head: "Read your whole draft", icon: "icon-friends.png", big: "One reads. One listens.", englishOnly: true, prompt: "Listen for the thesis. Then tell your partner two things.", frames: ["Your thesis is ______.", "The clearest part is ______.", "I did not understand ______."] },
+  { type: "cards", label: "How the essay is marked", tag: "The rubric · back page", head: "How your essay is marked", cards: [{ title: "Thesis", body: "One clear sentence with the reason." }, { title: "Shape", body: "Introduction, body, conclusion." }, { title: "Explaining", body: "A fact, then what it shows.", tone: "teal" }, { title: "Sentences", body: "Complete sentences. Few errors.", tone: "teal" }] },
+  { type: "walk", part: "E" },
+  { type: "checkout", label: "Check-out", canDo: "I have a complete five-paragraph draft.", question: "Where does the thesis go in the introduction, and what must the conclusion do with it?",
+   answer: "The thesis goes at the end of the introduction. The conclusion restates it in new words.", accept: ["at the end", "last sentence of the introduction", "the conclusion says it again in new words", "restate it"], activities: ["Kahoot", "Which hook?", "My introduction", "My conclusion", "Put the draft together", "How the essay is marked"] },
+  C.next("Next class: your essay, for marks", [["Open your draft", "no Kahoot"], ["Write your essay", "independent, for marks"], ["Check and hand in", "tick boxes"]]),
+  C.agenda([["Countdown", "Essay for marks next class."], ["Bring", "A dark pen and your complete draft."], ["Block G", "Next class: Wednesday, January 20."], ["Block C", "Next class: Thursday, January 21."]])],
+ texts: {},
+ worksheet: { rubric: C.essayRubric, objective: "Write your introduction and conclusion, then put your full draft together.", outcomes: "W6 introduction, body and conclusion  •  W7 thesis statement",
+  parts: [
+   C.lines("A", "Which hook?", "Name each hook: question, surprising fact or small scene.", ["“Have you ever waited fifteen minutes for a sandwich?”", "question"], [["“The bell rings, and three hundred shoes run down the stairs.”", "small scene"], ["“Every day, our school spends ninety hours standing in line.”", "surprising fact"], ["“What would you do with fifteen more minutes?”", "question"]], "All three can work. Choose the one that fits your topic.", { lines: 1 }),
+   C.open("B", "My introduction", "Write three to five sentences: hook, background, then your thesis as the LAST sentence.", 7, ["Hook: a question, a surprising fact or a small scene", "Background: what the reader needs to know", "Thesis: your best version, last"], "Do not write “In this essay I will.”"),
+   C.open("C", "My conclusion", "Write three or four sentences. Say your thesis in new words, then leave the reader with one idea.", 6, ["Thesis again, in new words", "Your three reasons, very short", "One idea for the reader to keep"], "Try In short or This is why. No new facts."),
+   C.lines("D", "Put the draft together", "Number your paragraphs 1 to 5 on your three sheets. Read the whole draft. Then write two changes you made.", ["A change", "I moved my thesis to the end of the introduction."], ["My first change:", "My second change:"], "1 introduction, 2 to 4 body, 5 conclusion. Make the changes on the draft too.", { newPage: true }),
+   C.check("E", ["My introduction ends with my thesis.", "My conclusion uses new words.", "I have five paragraphs, numbered 1 to 5.", "I read the whole draft to a partner.", "I made two changes.", "I read the rubric on the back."])] }
+};

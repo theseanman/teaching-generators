@@ -1,0 +1,52 @@
+// ELL3 U4 L05 (Class 5) — Body Paragraphs 2 and 3. Thu Jan 14 (G, 66 min) and Fri Jan 15 (C, 80 min) 2027. Fitted to 66. Outline approved by Sean Dec 22 2026.
+// CURRICULUM: RSS ELL 3 W6 body · W9 variety of transition words. Class 4 comments come back today.
+// Build: ALLOW_WARN=1 bash build.sh lessons/ELL3_U04_L05.js v1 v1
+const C = require("./u04_common.js");
+module.exports = {
+ course: "ELL3", countdown: "Essay for marks in two classes",
+ meta: { unit: 4, unitTitle: "The Why Files", lesson: 5, title: "Body Paragraphs 2 and 3", subtitle: "Every paragraph proves the thesis.", month: "January" },
+ banner: { obj: "Write body paragraphs 2 and 3 with facts that support your thesis.", std: "W6 body paragraphs  ·  W9 a variety of transition words", lit: ["COM", "TH"] },
+ plan: {
+  intent: { goal: "Everyone finishes the body of the essay, because the marked essay is written from it.", keySteps: ["Everyone reads my comment and fixes one thing.", "Everyone tests each new fact: does it support?", "Everyone writes both paragraphs."],
+   endState: "Every student has three body paragraphs in the duotang, each with a connecting sentence. Sheets stay with the students." },
+  objective: "Students use the comment on body paragraph 1, sort supporting facts from facts that only relate, then write body paragraphs 2 and 3.", outcomes: "W6 · W9",
+  schwerpunkt: "two more paragraphs are written, each with a fact AND a connecting sentence. Won in Parts C and D.", schwerStep: 3,
+  prep: [["fact cards", "set them out by number", "Thu Jan 14, Block G"]],
+  materials: "Deck · Kahoot open in a second tab · Class 5 worksheet, one each · fact cards · Class 4 worksheets with comments · stamp · timer.", timing: "66 minutes. Block C has 80: give Parts C and D the extra 14.",
+  steps: [C.kahootStep(6, "in addition, however and variety"),
+   ["5", "Read my comment", "Hand back Class 4. Students read the comment and change one sentence of body paragraph 1 now, on the sheet."],
+   ["10", "Stand up if it supports, and Part A", "Class game with one thesis on the screen. Stand if the fact supports it, sit if it only relates. Then Part A alone, 2 minutes, and Part B transitions, 3 minutes. Reveal both."],
+   ["36", "Parts C and D — two paragraphs", "★ Schwerpunkt. Quiet writing, 18 minutes each. Call the halfway point so nobody stays on paragraph 2. Circulate and ask: which sentence says what the fact shows? Stamp the folder cover."],
+   ["9", "Check, check-out and agendas", "Part E tick boxes, check-out on phones. Sheets go in the duotang, NOT to you: students need them in Class 6. Collect the fact cards."]],
+  diff: "Support: a student may write body paragraph 3 as a plan (point, fact, connecting sentence) and finish it in Class 6. Extension: add a second fact to one paragraph and explain both.",
+  assess: "Formative; stamped, not marked. Check that the three points are three different reasons.",
+  homework: "No stamp? Finish both paragraphs before Class 6.",
+  watch: "Two paragraphs with the same reason. Second and Third used with no other transitions. Students rewriting paragraph 1 for the whole period. If time runs short, cut Part B." },
+ shape: [["Kahoot", "vocabulary game"], ["Read my comment", "one quick fix"], ["Stand up if it supports", "class game"], ["Transitions", "worksheet"], ["Body paragraph 2", "independent writing"], ["Body paragraph 3", "independent writing"], ["Check-out", "on your phone"]],
+ sequence: [C.kahoot(),
+  C.vocab([["variety", "many different kinds"], ["in addition", "also; one more thing"], ["however", "but"], ["for example", "words that introduce an example"], ["in fact", "words that make a point stronger"], ["reason", "why something happens"], ["order", "what comes first, second and third"], ["halfway", "in the middle"]]),
+  { type: "title", label: "Today’s lesson" }, C.goals(["Use my comment to fix one sentence.", "Test every fact: does it support?", "Write body paragraphs 2 and 3."]),
+  C.rows("Read my comment", "Your Class 4 paragraph", "Fix one sentence", [["Read", "The comment on your body paragraph 1."], ["Find", "The sentence it is about."], ["Fix", "Write that one sentence again."]], "icon-pen.png"),
+  C.rows("Stand up: how to play", "Class game", "Stand up if it supports", [["Stand", "The fact helps prove the thesis."], ["Sit", "The fact is only about the topic."], ["Then", "One person tells us why."]], "icon-friends.png"),
+  C.rows("Stand up: the facts", "Class game · thesis: The lunch line is slow because everyone arrives at the same time.", "Stand or sit?", [["1", "Every class ends at 11:40."], ["2", "The cafeteria sells pizza on Fridays."], ["3", "At 11:50, there is almost no line."], ["4", "Two hundred students arrive in five minutes."]]),
+  C.rows("Stand up: answers", "Class game · answers", "Stand or sit? Answers", [["1", "Stand. It shows why everyone arrives together."], ["2", "Sit. It is about lunch, but not about why it is slow."], ["3", "Stand. The line is short when fewer people come."], ["4", "Stand. It shows how many arrive at once."]]),
+  { type: "handout", label: "Your worksheet", note: "Keep your Class 3 notes and your fact card beside you.", foot: "Keep this sheet. You need it next class." },
+  { type: "walk", part: "A" }, { type: "reveals", part: "A" }, { type: "walk", part: "B" }, { type: "reveals", part: "B" },
+  C.rows("Every body paragraph", "Before you write", "Every body paragraph needs", [["Point", "A NEW reason. Start with Second or Third."], ["Fact", "From your card, in your own words."], ["Connect", "Say what the fact shows."], ["Length", "Five or six sentences."]], "icon-pen.png"),
+  { type: "text", text: "para", label: "Example paragraph", budget: 420 },
+  { type: "walk", part: "C" }, { type: "walk", part: "D" }, { type: "walk", part: "E" },
+  { type: "checkout", label: "Check-out", canDo: "I can prove my thesis.", question: "“Mondays feel hard because we sleep late all weekend.” Write one fact that SUPPORTS it.",
+   answer: "Any fact or example about weekend sleep making Monday harder, for example: On Sunday, many students stay awake until 1:00 a.m.", accept: ["students stay up late on Sunday", "I sleep until noon on Sunday", "on Monday I wake up five hours earlier", "my body is used to waking up late"], activities: ["Kahoot", "Read my comment", "Stand up if it supports", "Transitions", "Body paragraph 2", "Body paragraph 3"] },
+  C.next("Next class: Introduction and Conclusion", [["Kahoot", "vocabulary game"], ["Which hook?", "worksheet"], ["Introduction and conclusion", "independent writing"], ["Put the draft together", "full draft"]]),
+  C.agenda([["Countdown", "Essay for marks in two classes."], ["Keep", "This sheet, in your duotang."], ["Block G", "Next class: Monday, January 18."], ["Block C", "Next class: Tuesday, January 19."]])],
+ texts: { para: { title: "Body paragraph 2: the lunch line", unit: "sentence", lines: ["Second, the line moves slowly because there is only one place to pay.", "One person takes the money for the whole school.", "Therefore, even students who chose their food quickly have to stop and wait.", "In addition, some students look for coins while everyone stands behind them.", "This means that one slow customer can hold up fifty people."] } },
+ worksheet: { collected: true, objective: "Sort facts, choose good transitions, then write body paragraphs 2 and 3 of your essay.", outcomes: "W6 body paragraphs  •  W9 a variety of transition words",
+  parts: [
+   C.lines("A", "Supports or only relates?", "Thesis: “Phones make it hard to study because they never stop asking for attention.” Write supports or only relates.", ["A phone can send eighty messages in one evening.", "supports"],
+    [["Phones come in many colours.", "only relates"], ["Every sound makes you look up from your book.", "supports"], ["Many people take photos with their phones.", "only relates"], ["It takes time to remember where you were on the page.", "supports"]], "Ask: does this fact help answer why?", { lines: 1 }),
+   { id: "B", title: "Choose the transition", kind: "cloze", instr: "Write the best transition from the box on the line. Use each one once.", bank: ["However", "For example", "In addition", "As a result"], bankCols: 4, crossed: ["In addition"], example: { text: "Phones make noise.", ans: "In addition", tail: ", they light up." },
+    items: [{ text: "Many apps want you back.", ans: "For example", tail: ", games do." }, { text: "You stop to look.", ans: "As a result", tail: ", you read slowly." }, { text: "Quiet music can help.", ans: "However", tail: ", phones do not." }], how: "Example, result or change of direction? Choose the word that fits." },
+   C.open("C", "Body paragraph 2", "Write five or six sentences. Start with Second. This is part of your checkpoint.", 11, ["Point: a NEW reason, starting with Second", "Fact, in your own words", "Connecting sentence", "One or two more sentences"], "Test your fact first: does it support the thesis?"),
+   C.open("D", "Body paragraph 3", "Write five or six sentences. Start with Third. Show Mr. Reid when both are done.", 13, ["Point: your last reason, starting with Third", "Fact, in your own words", "Connecting sentence", "A different transition from the ones you used before"], "Use a transition that is not in your first two paragraphs.", { newPage: true }),
+   C.check("E", ["I fixed one sentence in body paragraph 1.", "My three points are three different reasons.", "Every fact supports my thesis.", "Each paragraph has a connecting sentence.", "I used different transitions.", "Mr. Reid has seen both paragraphs."])] }
+};
