@@ -15,7 +15,7 @@ module.exports = {
  banner: { obj: "Map a model essay, then choose facts that support your own thesis.", std: "W6 introduction, body, conclusion  ·  W7 thesis statement  ·  W9 transition words", lit: ["COM", "TH"] },
  plan: {
   intent: { goal: "Students see the shape of the essay they will write, and choose facts that prove their thesis.",
-   keySteps: ["Everyone finds the thesis and the paragraph that does not belong.", "Everyone can say the difference between supports and only relates.", "Everyone leaves with three facts that support their thesis."],
+   keySteps: ["All find the thesis and the paragraph that does not belong.", "Everyone can say the difference between supports and only relates.", "Everyone leaves with three facts that support their thesis."],
    endState: "Every student has three supporting facts in their own words, and one fact they decided NOT to use. On my desk: all worksheets. Fact cards back in the box." },
   objective: "Students read a model expository essay, name the job of each paragraph, find the one that does not support the thesis, then sort the facts on their own card.", outcomes: "W6 · W7 · W9",
   schwerpunkt: "every student chooses three facts that SUPPORT the thesis, not facts that are only about the topic. Won in Part C.", schwerStep: 4,

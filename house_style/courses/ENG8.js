@@ -17,5 +17,5 @@ module.exports = {
   // most helpful activity (number from the slide, 1–8) · enjoyment 1–4. The question, its key and the numbered activity list
   // live in the lesson file; render_deck.js writes them to out/<ID>/checkout.json for the weekly report.
   // formUrl: paste the form's student share link here. Until it is set, the slide prints a placeholder and the build warns.
-  checkout: { fromUnit: 4, formUrl: "", blocks: "F or H" }
+  checkout: { fromUnit: 4, formUrl: "https://forms.cloud.microsoft/r/fUnbkRjZhA", blocks: "F or H" }
 };
